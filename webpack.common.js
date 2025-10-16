@@ -15,17 +15,14 @@ module.exports = {
 
     module: {
         rules: [
-            // TODO: Do you need to load CSS?
             {
                 test: /\.css$/i,
                 use: ['style-loader', 'css-loader'],
             },
-            // TODO: Do you need to load images in HTML template?
             {
                 test: /\.html$/i,
                 loader: 'html-loader',
             },
-            // TODO: Do you need to load images in JavaScript?
             {
                 test: /\.(png|svg|jpg|jpeg|gif)$/i,
                 type: 'asset/resource',
