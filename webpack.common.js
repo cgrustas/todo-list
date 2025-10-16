@@ -8,7 +8,7 @@ module.exports = {
 
     plugins: [
         new HtmlWebpackPlugin({
-            title: 'Webpack Template Project', // TODO: Customize the title
+            title: 'Todo List',
             template: './src/html/template.html',
         }),
     ],
