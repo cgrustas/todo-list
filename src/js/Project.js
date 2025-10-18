@@ -5,15 +5,23 @@ import Task from './Task.js';
  * Each Task can have its own nested Tasks managed internally
  */
 class Project {
+    #id;
     #name;
     #tasks = [];
 
     /**
      * Create a new project
+     * @param {string} id - Project ID (auto-generated if not provided)
      * @param {string} name - The project name
      */
-    constructor(name) {
+    constructor(id = crypto.randomUUID(), name) {
+        this.#id = id;
         this.name = name;
+    }
+
+    /** @returns {string} */
+    get id() {
+        return this.#id;
     }
 
     /**
@@ -76,11 +84,42 @@ class Project {
     }
 
     /**
+     * Find a task by ID anywhere in the project tree
+     * @param {string} taskId - The task ID to find
+     * @returns {Task|null} The task if found, null otherwise
+     */
+    findTask(taskId) {
+        /**
+         * Recursively search a task and all its descendants for a matching ID
+         * @param {Task} task - The root task of the subtree to search
+         * @returns {Task|null} The matching task if found in this subtree, null otherwise
+         */
+        const findInSubtree = (task) => {
+            if (task.id === taskId) return task;
+            
+            for (const subtask of task.getSubtasks()) {
+                const result = findInSubtree(subtask);
+                if (result) return result;
+            }
+            return null;
+        };
+        
+        // Search all top-level tasks and their subtrees
+        for (const task of this.#tasks) {
+            const result = findInSubtree(task);
+            if (result) return result;
+        }
+        
+        return null;
+    }
+
+    /**
      * Convert project to JSON for localStorage
      * @returns {Object} JSON representation of the project
      */
     toJSON() {
         return {
+            id: this.id,
             name: this.name,
             tasks: this.#tasks.map(task => task.toJSON())
         };
@@ -94,7 +133,7 @@ class Project {
     static fromJSON(json) {
         if (!json) return null;
 
-        const project = new Project(json.name);
+        const project = new Project(json.id, json.name);
 
         if (json.tasks) {
             json.tasks.forEach(taskData => {
