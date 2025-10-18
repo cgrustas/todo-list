@@ -1,10 +1,19 @@
-import Priority from './Priority.js';
+import { formatISO, parseISO, toDate, isValid } from 'date-fns';
+
+// Valid priority values using Eisenhower Matrix quadrants
+const VALID_PRIORITIES = [
+    'urgent-important',
+    'not-urgent-important',
+    'urgent-not-important',
+    'not-urgent-not-important'
+];
 
 /**
  * Represents a Task/todo item that can have nested subtasks.
  * Supports infinite nesting for hierarchical task organization.
  */
 class Task {
+    #id;
     #title;
     #description;
     #dueDate;
@@ -15,16 +24,23 @@ class Task {
 
     /**
      * Create a new Task
+     * @param {string} id - Task ID (auto-generated if not provided)
      * @param {string} title - The Task title (required)
      * @param {string} description - The Task description
      * @param {Date|null} dueDate - When the Task is due
-     * @param {string} priority - Priority level from Priority enum
+     * @param {string|null} priority - Priority level (any string or null)
      */
-    constructor(title, description = '', dueDate = null, priority = null) {
+    constructor(id = crypto.randomUUID(), title, description = '', dueDate = null, priority = null) {
+        this.#id = id;
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
+    }
+
+    /** @returns {string} */
+    get id() {
+        return this.#id;
     }
 
     /** @param {string} newTitle */
@@ -50,9 +66,10 @@ class Task {
         return this.#description;
     }
 
-    /** @param {Date|null} newDueDate */
+    /** @param {Date|string|number|null} newDueDate */
     set dueDate(newDueDate) {
-        this.#dueDate = newDueDate instanceof Date ? newDueDate : null;
+        const date = toDate(newDueDate);
+        this.#dueDate = isValid(date) ? date : null;
     }
 
     /** @returns {Date|null} */
@@ -60,19 +77,19 @@ class Task {
         return this.#dueDate;
     }
 
-    /** @param {string} newPriority */
+    /** @param {string|null} newPriority */
     set priority(newPriority) {
         if (newPriority === null) {
             this.#priority = null;
             return;
         }
-        if (!Priority.isValid(newPriority)) {
-            throw new Error(`Priority must be one of: ${Priority.values().join(', ')}`);
+        if (!VALID_PRIORITIES.includes(newPriority)) {
+            throw new Error(`Invalid priority "${newPriority}". Valid values: ${VALID_PRIORITIES.join(', ')}`);
         }
         this.#priority = newPriority;
     }
 
-    /** @returns {string} */
+    /** @returns {string|null} */
     get priority() {
         return this.#priority;
     }
@@ -111,6 +128,7 @@ class Task {
 
     /**
      * Remove a specific subtask from this Task.
+     * @private
      * @param {Task} subtask - The subtask to remove
      * @returns {Task|null} The removed subtask, or null if not found
      */
@@ -125,10 +143,10 @@ class Task {
 
     /**
      * Remove all subtasks recursively.
-     * Ensures complete cleanup of nested subtasks.
+     * @private
      * @returns {void}
      */
-    removeSubtasks() {
+    #removeSubtasks() {
         for (const subtask of this.#subtasks) {
             subtask.remove();
         }
@@ -137,9 +155,10 @@ class Task {
 
     /**
      * Remove this task from its parent (if it has one).
+     * @private
      * @returns {boolean} True if removed, false if no parent
      */
-    removeFromParent() {
+    #removeFromParent() {
         if (!this.#parent) return false;
         const success = this.#parent.removeSubtask(this) !== null;
         if (success) this.#parent = null;
@@ -148,14 +167,14 @@ class Task {
 
     /**
      * Remove this task completely.
-     * - If it has a parent, remove it from the parent's subtask list.
-     * - If it's a top-level task, caller (Project) should handle removal.
-     * - Recursively removes all subtasks.
+     * - Recursively removes all subtasks
+     * - Removes this task from its parent (if it has one)
+     * - For top-level tasks, caller (Project) should handle removal
      * @returns {void}
      */
     remove() {
-        this.removeSubtasks();
-        this.removeFromParent();
+        this.#removeSubtasks();
+        this.#removeFromParent();
     }
 
     /**
@@ -182,9 +201,10 @@ class Task {
      */
     toJSON() {
         return {
+            id: this.id,
             title: this.title,
             description: this.description,
-            dueDate: this.#dueDate ? this.#dueDate.toISOString() : null,
+            dueDate: this.#dueDate ? formatISO(this.#dueDate) : null,
             priority: this.priority,
             isComplete: this.isComplete,
             subtasks: this.#subtasks.map(subtask => subtask.toJSON())
@@ -200,9 +220,10 @@ class Task {
         if (!json) return null;
 
         const task = new Task(
+            json.id,  // Pass the stored ID first
             json.title,
             json.description,
-            json.dueDate ? new Date(json.dueDate) : null,
+            json.dueDate ? parseISO(json.dueDate) : null,
             json.priority
         );
 
