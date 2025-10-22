@@ -325,7 +325,7 @@ main h1 {
     transform: rotate(-90deg);
 }
 
-.task-item[data-has-subtasks="true"] > .task-body .toggle-subtasks {
+.task-item.has-subtasks > .task-body .toggle-subtasks {
     visibility: visible;
 }
 
