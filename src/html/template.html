@@ -8,10 +8,243 @@
     <link rel="stylesheet" href="../css/modern-normalize.css">
     <link rel="stylesheet" href="../css/my-reset.css">
     <link rel="stylesheet" href="../css/styles.css">
-    <script src="../js/index.js" type="module"></script>
+    <script type="module" src="../js/index.js"></script>
 </head>
 
 <body>
+    <div class="app-container">
+        <!-- Sidebar for projects -->
+        <aside class="sidebar">
+            <div class="tool-bar">
+                <button class="toggle-sidebar" title="Hide sidebar">
+                    <img src="../images/dockToRight.svg" alt="">
+                </button>
+            </div>
+
+            <section class="inbox">
+                <div class="project-item inbox active" data-project-id="550e8400-e29b-41d4-a716-446655440000">
+                    <span class="project-name">Inbox</span>
+                    <span class="task-count">4</span>
+                </div>
+            </section>
+
+            <!-- Projects section -->
+            <nav class="projects" aria-label="Projects">
+                <header>
+                    <h2>My Projects</h2>
+                    <div class="actions">
+                        <button class="add-project" aria-label="Add new project">
+                            <img src="../images/addProject.svg" alt="">
+                        </button>
+                        <button class="project-dropdown" aria-label="Toggle project list">
+                            <img src="../images/dropdownArrow.svg" alt="">
+                        </button>
+                    </div>
+                </header>
+
+                <ul class="project-list">
+                    <li class="project-item" data-project-id="6ba7b810-9dad-11d1-80b4-00c04fd430c8">
+                        <span class="project-name">Work</span>
+                        <span class="task-count">7</span>
+                    </li>
+                    <li class="project-item" data-project-id="6ba7b811-9dad-11d1-80b4-00c04fd430c8">
+                        <span class="project-name">Personal</span>
+                        <span class="task-count">3</span>
+                    </li>
+                    <li class="project-item" data-project-id="6ba7b812-9dad-11d1-80b4-00c04fd430c8">
+                        <span class="project-name">Learning</span>
+                        <span class="task-count">2</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <header>
+                <h1>Inbox</h1>
+            </header>
+            <!-- Task list with mock data -->
+            <section class="tasks">
+                <ul class="task-list">
+                    <!-- Task 1: Expanded task with subtasks -->
+                    <li>
+                        <article class="task-item has-subtasks" data-task-id="f47ac10b-58cc-4372-a567-0e02b2c3d479" data-priority="urgent-important"
+                            data-complete="false">
+                            <div class="task-body task-layout">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                    <img src="../images/dropdownArrow.svg" alt="">
+                                </button>
+                                <button class="task-checkbox" aria-label="Mark task complete">
+                                    <img src="../images/circleUnchecked.svg" alt="">
+                                </button>
+                                <div class="task-content">
+                                    <div class="task-title">Complete Q4 financial report</div>
+                                    <div class="task-meta">
+                                        <span class="task-date">Tomorrow</span>
+                                        <span class="subtask-count">(1/2)</span>
+                                    </div>
+                                </div>
+                                <!-- Actions shown on hover -->
+                                <div class="task-actions">
+                                    <button class="edit-task" aria-label="Edit task">
+                                        <img src="../images/editTask.svg" alt="">
+                                    </button>
+                                    <button class="schedule-task" aria-label="Schedule task">
+                                        <img src="../images/calendar.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Subtasks (expanded) -->
+                            <ul class="subtask-list">
+                                <li>
+                                    <article class="task-item has-subtasks" data-task-id="6ba7b814-9dad-11d1-80b4-00c04fd430c8"
+                                        data-priority="not-urgent-important" data-complete="false">
+                                        <div class="task-body task-layout">
+                                            <button class="toggle-subtasks" aria-label="Toggle subtasks" aria-expanded="false">
+                                                <img src="../images/dropdownArrow.svg" alt="">
+                                            </button>
+                                            <button class="task-checkbox" aria-label="Mark task complete">
+                                                <img src="../images/circleUnchecked.svg" alt="">
+                                            </button>
+                                            <div class="task-content">
+                                                <div class="task-title">Gather revenue data</div>
+                                                <div class="task-meta">
+                                                    <span class="task-date">Today</span>
+                                                    <span class="subtask-count">(1/1)</span>
+                                                </div>
+                                            </div>
+                                            <div class="task-actions">
+                                                <button class="edit-task" aria-label="Edit task">
+                                                    <img src="../images/editTask.svg" alt="">
+                                                </button>
+                                                <button class="schedule-task" aria-label="Schedule task">
+                                                    <img src="../images/calendar.svg" alt="">
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Nested subtasks (completed but still visible) -->
+                                        <ul class="subtask-list">
+                                            <li>
+                                                <article class="task-item" data-task-id="6ba7b815-9dad-11d1-80b4-00c04fd430c8" data-complete="true">
+                                                    <div class="task-body task-layout">
+                                                        <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                                            <img src="../images/dropdownArrow.svg" alt="">
+                                                        </button>
+                                                        <button class="task-checkbox checked" aria-label="Mark task incomplete">
+                                                            <img src="../images/circleChecked.svg" alt="">
+                                                        </button>
+                                                        <div class="task-content">
+                                                            <div class="task-title">Contact sales team</div>
+                                                        </div>
+                                                        <div class="task-actions">
+                                                            <button class="edit-task" aria-label="Edit task">
+                                                                <img src="../images/editTask.svg" alt="">
+                                                            </button>
+                                                            <button class="schedule-task" aria-label="Schedule task">
+                                                                <img src="../images/calendar.svg" alt="">
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                            </li>
+                                        </ul>
+                                    </article>
+                                </li>
+
+                                <li>
+                                    <article class="task-item" data-task-id="6ba7b816-9dad-11d1-80b4-00c04fd430c8" data-complete="false">
+                                        <div class="task-body task-layout">
+                                            <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                                <img src="../images/dropdownArrow.svg" alt="">
+                                            </button>
+                                            <button class="task-checkbox" aria-label="Mark task complete">
+                                                <img src="../images/circleUnchecked.svg" alt="">
+                                            </button>
+                                            <div class="task-content">
+                                                <div class="task-title">Create data visualizations</div>
+                                            </div>
+                                            <div class="task-actions">
+                                                <button class="edit-task" aria-label="Edit task">
+                                                    <img src="../images/editTask.svg" alt="">
+                                                </button>
+                                                <button class="schedule-task" aria-label="Schedule task">
+                                                    <img src="../images/calendar.svg" alt="">
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </li>
+                            </ul>
+                        </article>
+                    </li>
+
+                    <!-- Task 2: Simple task -->
+                    <li>
+                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440001" data-priority="not-urgent-important"
+                            data-complete="false">
+                            <div class="task-body task-layout">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                    <img src="../images/dropdownArrow.svg" alt="">
+                                </button>
+                                <button class="task-checkbox" aria-label="Mark task complete">
+                                    <img src="../images/circleUnchecked.svg" alt="">
+                                </button>
+                                <div class="task-content">
+                                    <div class="task-title">Review code architecture</div>
+                                    <div class="task-description">Analyze current codebase structure and identify areas for
+                                        refactoring.</div>
+                                    <div class="task-meta">
+                                        <span class="task-date">Dec 25</span>
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="edit-task" aria-label="Edit task">
+                                        <img src="../images/editTask.svg" alt="">
+                                    </button>
+                                    <button class="schedule-task" aria-label="Schedule task">
+                                        <img src="../images/calendar.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+
+                    <!-- Task 4: No priority, no subtasks (no dropdown) -->
+                    <li>
+                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440002" data-complete="false">
+                            <div class="task-body task-layout">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                    <img src="../images/dropdownArrow.svg" alt="">
+                                </button>
+                                <button class="task-checkbox" aria-label="Mark task complete">
+                                    <img src="../images/circleUnchecked.svg" alt="">
+                                </button>
+                                <div class="task-content">
+                                    <div class="task-title">Read new JavaScript book</div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="edit-task" aria-label="Edit task">
+                                        <img src="../images/editTask.svg" alt="">
+                                    </button>
+                                    <button class="schedule-task" aria-label="Schedule task">
+                                        <img src="../images/calendar.svg" alt="">
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+
+                </ul>
+
+            </section>
+            <button class="add-task">
+                <img src="../images/addTask.svg" alt="">
+                <span>Add task</span>
+            </button>
+        </main>
+    </div>
 
 </body>
 
