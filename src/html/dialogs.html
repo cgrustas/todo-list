@@ -1,0 +1,124 @@
+    <!-- DIALOGS - Not visible initially, commented out -->
+
+    <!-- Project creation dialog -->
+    <!-- closedby: click (via Cancel button) or form submission (via Add button) -->
+    <!-- <dialog class="project-dialog" id="projectDialog">
+        <form class="project-form" method="dialog">
+            <input type="text" 
+                   name="projectName"
+                   class="project-input" 
+                   placeholder="Name your project" 
+                   maxlength="50"
+                   required
+                   autofocus>
+            <div class="project-form-actions">
+                <button type="submit" class="save-project" value="save">Add</button>
+                <button type="button" class="cancel-project" value="cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog> -->
+
+    <!-- Task creation dialog (non-modal for inline-like appearance) -->
+    <!-- closedby: click (via Cancel button) or form submission (via Add task button) -->
+    <!-- <dialog class="task-dialog" id="taskDialog">
+        <form class="task-form" method="dialog">
+            <div class="form-main">
+                <input type="text" 
+                       name="title" 
+                       class="task-title-input" 
+                       placeholder="Task name" 
+                       required
+                       autofocus>
+                <textarea name="description" 
+                          class="task-description-input" 
+                          placeholder="Description" 
+                          rows="2"></textarea>
+            </div>
+            
+            <div class="form-footer">
+                <div class="form-left-actions">
+                    <button type="button" class="date-picker">
+                        <img src="../images/calendar.svg" alt="">
+                        <span>Due date</span>
+                    </button>
+                    <input type="date" 
+                           name="dueDate" 
+                           class="task-date-input">
+                    
+                    <button type="button" class="priority-picker">
+                        <img src="../images/priority.svg" alt="">
+                        <span>Priority</span>
+                    </button>
+                    
+                    <div class="priority-dropdown">
+                        <button type="button" class="priority-option" data-priority="urgent-important">
+                            <span class="priority-flag priority-1"></span> Priority 1
+                        </button>
+                        <button type="button" class="priority-option" data-priority="not-urgent-important">
+                            <span class="priority-flag priority-2"></span> Priority 2
+                        </button>
+                        <button type="button" class="priority-option" data-priority="urgent-not-important">
+                            <span class="priority-flag priority-3"></span> Priority 3
+                        </button>
+                        <button type="button" class="priority-option" data-priority="not-urgent-not-important">
+                            <span class="priority-flag priority-4"></span> Priority 4
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-right-actions">
+                    <button type="button" class="cancel-task" value="cancel">Cancel</button>
+                    <button type="submit" class="add-task" value="save" disabled>Add task</button>
+                </div>
+            </div>
+        </form>
+    </dialog> -->
+
+    <!-- Edit task dialog (modal) -->
+    <!-- closedby: click (via X button, Cancel button, or Delete button) or form submission (via Save button) -->
+    <!-- <dialog class="edit-task-dialog" id="editTaskDialog">
+        <div class="edit-task-modal">
+            <div class="modal-header">
+                <h3>Edit task</h3>
+                <button type="button" class="close-modal" aria-label="Close">×</button>
+            </div>
+            
+            <form class="edit-task-form" method="dialog">
+                <div class="form-main">
+                    <input type="text" 
+                           name="title" 
+                           class="edit-title-input" 
+                           value="Complete Q4 financial report"
+                           required>
+                    <textarea name="description" 
+                              class="edit-description-input" 
+                              placeholder="Description" 
+                              rows="3">Compile all Q4 data, create visualizations, and prepare executive summary for board meeting.</textarea>
+                </div>
+                
+                <div class="form-footer">
+                    <div class="form-left-actions">
+                        <button type="button" class="date-picker">
+                            <img src="../images/calendar.svg" alt="">
+                            <span>Tomorrow</span>
+                        </button>
+                        <input type="date" 
+                               name="dueDate" 
+                               class="edit-date-input"
+                               value="2024-12-20">
+                        
+                        <button type="button" class="priority-picker selected priority-1">
+                            <img src="../images/priority.svg" alt="">
+                            <span>Priority 1</span>
+                        </button>
+                    </div>
+                    
+                    <div class="form-right-actions">
+                        <button type="button" class="delete-task" value="delete">Delete</button>
+                        <button type="button" class="cancel-edit" value="cancel">Cancel</button>
+                        <button type="submit" class="save-task" value="save">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </dialog> -->
