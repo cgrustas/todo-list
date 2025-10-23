@@ -30,7 +30,7 @@ class Project {
      */
     set name(newName) {
         if (!newName || newName.trim() === '') {
-            throw new Error('Project name cannot be empty');
+            throw new Error('Project.name setter: name cannot be empty or whitespace-only');
         }
         this.#name = newName.trim();
     }
@@ -50,7 +50,8 @@ class Project {
      */
     addTask(task) {
         if (!task) {
-            throw new Error('Task cannot be null or undefined');
+            throw new Error(
+                'Project.addTask: task parameter is required and cannot be null or undefined');
         }
 
         this.#tasks.push(task);

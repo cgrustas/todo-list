@@ -53,7 +53,7 @@ class Task {
     /** @param {string} newTitle */
     set title(newTitle) {
         if (!newTitle || newTitle.trim() === '') {
-            throw new Error('Task title cannot be empty');
+            throw new Error('Task.title setter: title cannot be empty or whitespace-only');
         }
         this.#title = newTitle.trim();
     }
@@ -91,7 +91,7 @@ class Task {
             return;
         }
         if (!VALID_PRIORITIES.includes(newPriority)) {
-            throw new Error(`Invalid priority "${newPriority}". Valid values: ${VALID_PRIORITIES.join(', ')}`);
+            throw new Error(`Task.priority setter: "${newPriority}" is not a valid priority. Valid values are: ${VALID_PRIORITIES.join(', ')} or null`);
         }
         this.#priority = newPriority;
     }
@@ -127,7 +127,7 @@ class Task {
      */
     addSubtask(subtask) {
         if (!subtask) {
-            throw new Error('Subtask cannot be null or undefined');
+            throw new Error('Task.addSubtask: subtask parameter is required and cannot be null or undefined');
         }
         subtask.#parent = this;
         this.#subtasks.push(subtask);
