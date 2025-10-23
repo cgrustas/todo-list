@@ -6,7 +6,6 @@ module.exports = merge(common, {
     devtool: 'inline-source-map',
     devServer: {
         static: './dist',
-        watchFiles: ['./src/html/template.html'],
         open: true,
     },
 });
