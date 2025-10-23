@@ -91,11 +91,11 @@ button img {
     padding: var(--spacing-md) 0;
 }
 
-.task-layout .toggle-subtasks {
+.task-layout button.toggle-subtasks {
     grid-area: toggle;
 }
 
-.task-layout .task-checkbox {
+.task-layout button.task-checkbox {
     grid-area: checkbox;
 }
 
@@ -290,42 +290,42 @@ main h1 {
 }
 
 /* Task Checkbox */
-.task-checkbox:hover {
+button.task-checkbox:hover {
     background-color: var(--bg-primary);
 }
 
-.task-checkbox:not(.checked):hover img {
+button.task-checkbox:not(.checked):hover img {
     content: url('../images/circleChecked.svg');
     opacity: 0.5;
 }
 
 /* Priority Colors */
-.task-item[data-priority="urgent-important"] .task-checkbox img {
+.task-item[data-priority="urgent-important"] button.task-checkbox img {
     filter: var(--priority-urgent-important);
 }
 
-.task-item[data-priority="not-urgent-important"] .task-checkbox img {
+.task-item[data-priority="not-urgent-important"] button.task-checkbox img {
     filter: var(--priority-not-urgent-important);
 }
 
-.task-item[data-priority="urgent-not-important"] .task-checkbox img {
+.task-item[data-priority="urgent-not-important"] button.task-checkbox img {
     filter: var(--priority-urgent-not-important);
 }
 
-.task-item[data-priority="not-urgent-not-important"] .task-checkbox img {
+.task-item[data-priority="not-urgent-not-important"] button.task-checkbox img {
     filter: var(--priority-not-urgent-not-important);
 }
 
 /* Toggle Subtasks Button */
-.toggle-subtasks {
+button.toggle-subtasks {
     visibility: hidden;
 }
 
-.toggle-subtasks.expanded img {
+button.toggle-subtasks.expanded img {
     transform: rotate(-90deg);
 }
 
-.task-item[data-has-subtasks="true"] > .task-body .toggle-subtasks {
+.task-item[data-has-subtasks="true"] > .task-body button.toggle-subtasks {
     visibility: visible;
 }
 
@@ -357,7 +357,7 @@ main h1 {
 /* ===========================
    Add Task Button
    =========================== */
-.add-task {
+button.add-task {
     width: 100%;
     height: auto;
     box-sizing: border-box;
@@ -370,7 +370,7 @@ main h1 {
     color: var(--text-secondary);
 }
 
-.add-task img {
+button.add-task img {
     grid-area: icon;
     width: var(--button-size);
     height: var(--button-size);
@@ -378,16 +378,16 @@ main h1 {
     box-sizing: border-box;
 }
 
-.add-task span {
+button.add-task span {
     grid-area: label;
     justify-self: start;
 }
 
-.add-task:hover {
+button.add-task:hover {
     background-color: #ffefe5;
     color: var(--accent-color);
 }
 
-.add-task:hover img {
+button.add-task:hover img {
     filter: brightness(0) saturate(100%) invert(39%) sepia(12%) saturate(4812%) hue-rotate(323deg) brightness(97%) contrast(79%);
 }
