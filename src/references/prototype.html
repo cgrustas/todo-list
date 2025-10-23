@@ -68,10 +68,11 @@
                 <ul class="task-list">
                     <!-- Task 1: Expanded task with subtasks -->
                     <li>
-                        <article class="task-item" data-task-id="f47ac10b-58cc-4372-a567-0e02b2c3d479" data-priority="urgent-important"
-                            data-has-subtasks="true" data-complete="false">
+                        <article class="task-item" data-task-id="f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                            data-priority="urgent-important" data-has-subtasks="true" data-complete="false">
                             <div class="task-body task-layout">
-                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks"
+                                    aria-expanded="true">
                                     <img src="../images/dropdownArrow.svg" alt="">
                                 </button>
                                 <button class="task-checkbox" aria-label="Mark task complete">
@@ -99,9 +100,11 @@
                             <ul class="subtask-list">
                                 <li>
                                     <article class="task-item" data-task-id="6ba7b814-9dad-11d1-80b4-00c04fd430c8"
-                                        data-priority="not-urgent-important" data-has-subtasks="true" data-complete="false">
+                                        data-priority="not-urgent-important" data-has-subtasks="true"
+                                        data-complete="false">
                                         <div class="task-body task-layout">
-                                            <button class="toggle-subtasks" aria-label="Toggle subtasks" aria-expanded="false">
+                                            <button class="toggle-subtasks" aria-label="Toggle subtasks"
+                                                aria-expanded="false">
                                                 <img src="../images/dropdownArrow.svg" alt="">
                                             </button>
                                             <button class="task-checkbox" aria-label="Mark task complete">
@@ -127,12 +130,16 @@
                                         <!-- Nested subtasks (completed but still visible) -->
                                         <ul class="subtask-list">
                                             <li>
-                                                <article class="task-item" data-task-id="6ba7b815-9dad-11d1-80b4-00c04fd430c8" data-has-subtasks="false" data-complete="true">
+                                                <article class="task-item"
+                                                    data-task-id="6ba7b815-9dad-11d1-80b4-00c04fd430c8"
+                                                    data-has-subtasks="false" data-complete="true">
                                                     <div class="task-body task-layout">
-                                                        <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                                        <button class="toggle-subtasks expanded"
+                                                            aria-label="Toggle subtasks" aria-expanded="true">
                                                             <img src="../images/dropdownArrow.svg" alt="">
                                                         </button>
-                                                        <button class="task-checkbox checked" aria-label="Mark task incomplete">
+                                                        <button class="task-checkbox checked"
+                                                            aria-label="Mark task incomplete">
                                                             <img src="../images/circleChecked.svg" alt="">
                                                         </button>
                                                         <div class="task-content">
@@ -154,9 +161,11 @@
                                 </li>
 
                                 <li>
-                                    <article class="task-item" data-task-id="6ba7b816-9dad-11d1-80b4-00c04fd430c8" data-has-subtasks="false" data-complete="false">
+                                    <article class="task-item" data-task-id="6ba7b816-9dad-11d1-80b4-00c04fd430c8"
+                                        data-has-subtasks="false" data-complete="false">
                                         <div class="task-body task-layout">
-                                            <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                            <button class="toggle-subtasks expanded" aria-label="Toggle subtasks"
+                                                aria-expanded="true">
                                                 <img src="../images/dropdownArrow.svg" alt="">
                                             </button>
                                             <button class="task-checkbox" aria-label="Mark task complete">
@@ -182,10 +191,11 @@
 
                     <!-- Task 2: Simple task -->
                     <li>
-                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440001" data-priority="not-urgent-important"
-                            data-has-subtasks="false" data-complete="false">
+                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440001"
+                            data-priority="not-urgent-important" data-has-subtasks="false" data-complete="false">
                             <div class="task-body task-layout">
-                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks"
+                                    aria-expanded="true">
                                     <img src="../images/dropdownArrow.svg" alt="">
                                 </button>
                                 <button class="task-checkbox" aria-label="Mark task complete">
@@ -193,7 +203,8 @@
                                 </button>
                                 <div class="task-content">
                                     <div class="task-title">Review code architecture</div>
-                                    <div class="task-description">Analyze current codebase structure and identify areas for
+                                    <div class="task-description">Analyze current codebase structure and identify areas
+                                        for
                                         refactoring.</div>
                                     <div class="task-meta">
                                         <span class="task-date">Dec 25</span>
@@ -213,9 +224,11 @@
 
                     <!-- Task 4: No priority, no subtasks (no dropdown) -->
                     <li>
-                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440002" data-has-subtasks="false" data-complete="false">
+                        <article class="task-item" data-task-id="550e8400-e29b-41d4-a716-446655440002"
+                            data-has-subtasks="false" data-complete="false">
                             <div class="task-body task-layout">
-                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks" aria-expanded="true">
+                                <button class="toggle-subtasks expanded" aria-label="Toggle subtasks"
+                                    aria-expanded="true">
                                     <img src="../images/dropdownArrow.svg" alt="">
                                 </button>
                                 <button class="task-checkbox" aria-label="Mark task complete">
@@ -245,7 +258,130 @@
             </button>
         </main>
     </div>
+    <!-- DIALOGS - Not visible initially, commented out -->
 
+    <!-- Project creation dialog -->
+    <!-- closedby: click (via Cancel button) or form submission (via Add button) -->
+    <!-- <dialog class="project-dialog" id="projectDialog">
+        <form class="project-form" method="dialog">
+            <input type="text" 
+                   name="projectName"
+                   class="project-input" 
+                   placeholder="Name your project" 
+                   maxlength="50"
+                   required
+                   autofocus>
+            <div class="project-form-actions">
+                <button type="submit" class="save-project" value="save">Add</button>
+                <button type="button" class="cancel-project" value="cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog> -->
+
+    <!-- Task creation dialog (non-modal for inline-like appearance) -->
+    <!-- closedby: click (via Cancel button) or form submission (via Add task button) -->
+    <!-- <dialog class="task-dialog" id="taskDialog">
+        <form class="task-form" method="dialog">
+            <div class="form-main">
+                <input type="text" 
+                       name="title" 
+                       class="task-title-input" 
+                       placeholder="Task name" 
+                       required
+                       autofocus>
+                <textarea name="description" 
+                          class="task-description-input" 
+                          placeholder="Description" 
+                          rows="2"></textarea>
+            </div>
+            
+            <div class="form-footer">
+                <div class="form-left-actions">
+                    <button type="button" class="date-picker">
+                        <img src="../images/calendar.svg" alt="">
+                        <span>Due date</span>
+                    </button>
+                    <input type="date" 
+                           name="dueDate" 
+                           class="task-date-input">
+                    
+                    <button type="button" class="priority-picker">
+                        <img src="../images/priority.svg" alt="">
+                        <span>Priority</span>
+                    </button>
+                    
+                    <div class="priority-dropdown">
+                        <button type="button" class="priority-option" data-priority="urgent-important">
+                            <span class="priority-flag priority-1"></span> Priority 1
+                        </button>
+                        <button type="button" class="priority-option" data-priority="not-urgent-important">
+                            <span class="priority-flag priority-2"></span> Priority 2
+                        </button>
+                        <button type="button" class="priority-option" data-priority="urgent-not-important">
+                            <span class="priority-flag priority-3"></span> Priority 3
+                        </button>
+                        <button type="button" class="priority-option" data-priority="not-urgent-not-important">
+                            <span class="priority-flag priority-4"></span> Priority 4
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-right-actions">
+                    <button type="button" class="cancel-task" value="cancel">Cancel</button>
+                    <button type="submit" class="add-task" value="save" disabled>Add task</button>
+                </div>
+            </div>
+        </form>
+    </dialog> -->
+
+    <!-- Edit task dialog (modal) -->
+    <!-- closedby: click (via X button, Cancel button, or Delete button) or form submission (via Save button) -->
+    <!-- <dialog class="edit-task-dialog" id="editTaskDialog">
+        <div class="edit-task-modal">
+            <div class="modal-header">
+                <h3>Edit task</h3>
+                <button type="button" class="close-modal" aria-label="Close">×</button>
+            </div>
+            
+            <form class="edit-task-form" method="dialog">
+                <div class="form-main">
+                    <input type="text" 
+                           name="title" 
+                           class="edit-title-input" 
+                           value="Complete Q4 financial report"
+                           required>
+                    <textarea name="description" 
+                              class="edit-description-input" 
+                              placeholder="Description" 
+                              rows="3">Compile all Q4 data, create visualizations, and prepare executive summary for board meeting.</textarea>
+                </div>
+                
+                <div class="form-footer">
+                    <div class="form-left-actions">
+                        <button type="button" class="date-picker">
+                            <img src="../images/calendar.svg" alt="">
+                            <span>Tomorrow</span>
+                        </button>
+                        <input type="date" 
+                               name="dueDate" 
+                               class="edit-date-input"
+                               value="2024-12-20">
+                        
+                        <button type="button" class="priority-picker selected priority-1">
+                            <img src="../images/priority.svg" alt="">
+                            <span>Priority 1</span>
+                        </button>
+                    </div>
+                    
+                    <div class="form-right-actions">
+                        <button type="button" class="delete-task" value="delete">Delete</button>
+                        <button type="button" class="cancel-edit" value="cancel">Cancel</button>
+                        <button type="submit" class="save-task" value="save">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </dialog> -->
 </body>
 
 </html>
