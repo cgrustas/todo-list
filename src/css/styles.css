@@ -1,0 +1,48 @@
+/* ===========================
+   Custom Properties
+   =========================== */
+:root {
+    /* Colors */
+    --border-color: lightgrey;
+
+    /* Layout */
+    --sidebar-width: 18rem;
+}
+
+/* ===========================
+   App Layout
+   =========================== */
+.app-container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    height: 100vh;
+}
+
+/* ===========================
+   Sidebar
+   =========================== */
+.sidebar {
+    border-right: 1px solid var(--border-color);
+}
+
+.projects-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===========================
+   Main Content
+   =========================== */
+.main-content {
+    display: flex;
+    flex-direction: column;
+}
+
+
+main .project-header {
+    flex: none;
+}
+
+.tasks-container {
+    flex: auto;
+}
