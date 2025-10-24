@@ -153,6 +153,20 @@ class Task {
     }
 
     /**
+     * Remove a direct subtask by its ID.
+     * @param {string} subtaskId - The ID of the subtask to remove
+     * @returns {Task|null} The removed subtask, or null if not found
+     */
+    removeSubtaskById(subtaskId) {
+        const index = this.#subtasks.findIndex(t => t.id === subtaskId);
+        if (index !== -1) {
+            const [removedTask] = this.#subtasks.splice(index, 1);
+            return removedTask;
+        }
+        return null;
+    }
+
+    /**
      * Remove all subtasks recursively.
      * @private
      * @returns {void}
