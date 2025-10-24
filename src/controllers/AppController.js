@@ -26,4 +26,12 @@ class AppController {
     getProjects() {
         return [...this.#projects];
     }
+
+    /**
+     * Get the currently active project.
+     * @returns {Project|null} The current project
+     */
+    get currentProject() {
+        return this.#currentProject;
+    }
 }
