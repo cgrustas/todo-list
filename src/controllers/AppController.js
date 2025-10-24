@@ -6,5 +6,6 @@ import Project from './Project.js';
  * Creates initial application state, and updates projects and tasks based on user input.
  */
 class AppController {
-
+    #projects = [];
+    #currentProject = null;
 }
