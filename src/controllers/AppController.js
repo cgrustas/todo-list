@@ -52,7 +52,7 @@ class AppController {
     /**
      * Switch to a different project.
      * @param {string} projectId - The ID of the project to switch to
-     * @returns {boolean} True if switch successful, false if project not found
+     * @returns {Project|null} The project switched to, or null if not found
      */
     switchProject(projectId) {
         const project = this.#findProjectById(projectId);
