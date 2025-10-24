@@ -73,19 +73,23 @@ class Project {
     }
 
     /**
-     * Remove a top-level task from this project.
-     * @param {Task} task - The task to remove
+     * Remove a task from anywhere in this project's tree.
+     * @param {string} taskId - The ID of the task to remove
      * @returns {Task|null} The removed task if found, null otherwise
      */
-    removeTask(task) {
-        const index = this.#tasks.indexOf(task);
-
-        if (index !== -1) {
-            const [removedTask] = this.#tasks.splice(index, 1);
-            removedTask.remove();
+    removeTask(taskId) {
+        // Check if it's a top-level task
+        const topLevelIndex = this.#tasks.findIndex(t => t.id === taskId);
+        if (topLevelIndex !== -1) {
+            const [removedTask] = this.#tasks.splice(topLevelIndex, 1);
             return removedTask;
         }
 
+        // Not top-level, try to find the parent
+        const parent = this.findParentTask(taskId);
+        if (parent) {
+            return parent.removeSubtaskById(taskId);
+        }
         return null;
     }
 
