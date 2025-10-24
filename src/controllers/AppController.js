@@ -14,7 +14,7 @@ class AppController {
      * Loads saved state from localStorage if available.
      */
     constructor() {
-        const inbox = new Project(crypto.randomUUID(), 'Inbox');
+        const inbox = new Project('Inbox');
         this.#projects.push(inbox);
         this.#currentProject = inbox;
     }
