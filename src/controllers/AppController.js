@@ -64,6 +64,23 @@ class AppController {
     }
 
     /**
+     * Remove a project from project array (cannot remove Inbox).
+     * @param {string} projectId - The ID of the project to delete
+     * @returns {Project|null} The removed project, or null if not found
+     */
+    removeProject(projectId) {
+        const project = this.#findProjectById(projectId);
+        if (project && project.name === 'Inbox') return false;
+
+        const index = this.#projects.indexOf(project);
+        if (index !== -1) {
+            const [removedProject] = this.#projects.splice(index, 1);
+            return removedProject;
+        }
+        return null;
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
