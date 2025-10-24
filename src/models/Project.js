@@ -11,8 +11,8 @@ class Project {
 
     /**
      * Create a new project.
-     * @param {string} name - The project name (required, cannot be empty)
-     * @param {string} id - Project ID (auto-generated if not provided)
+     * @param {string} name - The project name
+     * @param {string} [id=crypto.randomUUID()] - Project ID
      */
     constructor(name, id = crypto.randomUUID()) {
         this.name = name;
