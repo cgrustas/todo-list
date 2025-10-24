@@ -1,19 +1,5 @@
 import { formatISO, parseISO, toDate, isValid } from 'date-fns';
-
-/**
- * Represents the four quadrants of the Eisenhower Matrix, 
- * categorized by urgency and importance.
- *
- * Each element is a kebab-case string value
- * that can also serve as a CSS class name for styling tasks
- * according to their priority.
- */
-const VALID_PRIORITIES = [
-    'urgent-important',
-    'not-urgent-important',
-    'urgent-not-important',
-    'not-urgent-not-important'
-];
+import { Priority, isValidPriority } from './Priority.js';
 
 /**
  * Represents a Task/todo item that can have nested subtasks.
@@ -103,12 +89,9 @@ class Task {
      * @throws {Error} If priority is not one of the valid values
      */
     set priority(newPriority) {
-        if (newPriority === null) {
-            this.#priority = null;
-            return;
-        }
-        if (!VALID_PRIORITIES.includes(newPriority)) {
-            throw new Error(`Task.priority setter: "${newPriority}" is not a valid priority. Valid values are: ${VALID_PRIORITIES.join(', ')} or null`);
+        if (!isValidPriority(newPriority)) {
+            const validValues = Object.values(Priority);
+            throw new Error(`Task.priority setter: "${newPriority}" is not a valid priority. Valid values are: ${validValues.join(', ')} or null`);
         }
         this.#priority = newPriority;
     }
