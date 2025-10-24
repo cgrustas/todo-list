@@ -133,7 +133,6 @@ class Task {
         if (!subtask) {
             throw new Error('Task.addSubtask: subtask parameter is required and cannot be null or undefined');
         }
-        subtask.#parent = this;
         this.#subtasks.push(subtask);
     }
 
