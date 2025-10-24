@@ -115,6 +115,38 @@ class AppController {
     }
 
     /**
+     * Update an existing task with new data.
+     * Only searches for tasks within the current project.
+     * @param {string} taskId - The ID of the task to update
+     * @param {Object} updates - Object containing properties to update
+     * @returns {Task|null} The updated task, or null if not found in current project
+     * @throws {Error} If updates object is invalid or no current project
+     */
+    updateTask(taskId, updates) {
+        if (!this.#currentProject) {
+            throw new Error('AppController.updateTask: no current project selected');
+        }
+
+        if (!taskId) {
+            throw new Error('AppController.updateTask: taskId is required');
+        }
+
+        if (!updates || typeof updates !== 'object') {
+            throw new Error('AppController.updateTask: updates must be an object');
+        }
+
+        // Find the task in the current project only
+        const task = this.#currentProject.findTaskById(taskId);
+        if (!task) {
+            throw new Error(
+                `AppController.updateTask: task with id "${taskId}" not found in current project`);
+        }
+
+        task.update(updates);
+        return task;
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find

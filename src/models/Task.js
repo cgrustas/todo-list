@@ -216,6 +216,26 @@ class Task {
     }
 
     /**
+     * Update multiple task properties at once.
+     * @param {Object} updates - Object containing properties to update
+     * @param {string} [updates.title] - New title
+     * @param {string} [updates.description] - New description  
+     * @param {Date|string|null} [updates.dueDate] - New due date
+     * @param {string|null} [updates.priority] - New priority
+     * @param {boolean} [updates.isComplete] - New completion status
+     * @returns {void}
+     */
+    update(updates) {
+        if (updates && typeof updates === 'object') {
+            if ('title' in updates) this.title = updates.title;
+            if ('description' in updates) this.description = updates.description;
+            if ('dueDate' in updates) this.dueDate = updates.dueDate;
+            if ('priority' in updates) this.priority = updates.priority;
+            if ('isComplete' in updates) this.isComplete = updates.isComplete;
+        }
+    }
+
+    /**
      * Convert task to JSON-serializable object.
      * @returns {Object} Object with id, title, description, dueDate, priority, isComplete, subtasks
      */
