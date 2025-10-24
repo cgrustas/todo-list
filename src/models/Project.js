@@ -88,28 +88,11 @@ class Project {
      * @param {string} taskId - The task ID to find
      * @returns {Task|null} The task with matching ID, or null if not found
      */
-    findTask(taskId) {
-        /**
-         * Recursively search a task and all its descendants for a matching ID.
-         * @param {Task} task - The root task of the subtree to search
-         * @returns {Task|null} The matching task if found, null otherwise
-         */
-        const findInSubtree = (task) => {
-            if (task.id === taskId) return task;
-
-            for (const subtask of task.getSubtasks()) {
-                const result = findInSubtree(subtask);
-                if (result) return result;
-            }
-            return null;
-        };
-
-        // Search all top-level tasks and their subtrees
+    findTaskById(taskId) {
         for (const task of this.#tasks) {
-            const result = findInSubtree(task);
+            const result = task.findSubtaskById(taskId);
             if (result) return result;
         }
-
         return null;
     }
 

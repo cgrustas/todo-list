@@ -202,6 +202,20 @@ class Task {
     }
 
     /**
+     * Find a task by ID within this task's subtree (including itself).
+     * @param {string} taskId - The task ID to find
+     * @returns {Task|null} The task with matching ID, or null if not found
+     */
+    findSubtaskById(taskId) {
+        if (this.id === taskId) return this;
+        for (const subtask of this.#subtasks) {
+            const result = subtask.findSubtaskById(taskId);
+            if (result) return result;
+        }
+        return null;
+    }
+
+    /**
      * Convert task to JSON-serializable object.
      * @returns {Object} Object with id, title, description, dueDate, priority, isComplete, subtasks
      */
