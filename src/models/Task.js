@@ -138,24 +138,6 @@ class Task {
     }
 
     /**
-     * Find the parent of a task within this task's tree (including this task).
-     * @param {string} taskId - The ID of the task whose parent to find
-     * @returns {Task|null} The parent task, or null if not found in this subtree
-     */
-    findParentOfTask(taskId) {
-        if (this.#subtasks.some(subtask => subtask.id === taskId)) {
-            return this;
-        }
-
-        for (const subtask of this.#subtasks) {
-            const found = subtask.findParentOfTask(taskId);
-            if (found) return found;
-        }
-
-        return null;
-    }
-
-    /**
      * Remove a specific subtask from this task.
      * @private
      * @param {Task} subtask - The subtask to remove
