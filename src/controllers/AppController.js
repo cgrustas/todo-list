@@ -81,6 +81,40 @@ class AppController {
     }
 
     /**
+     * Create a top-level task in the current project.
+     * @param {Object} taskData - Task properties
+     * @param {string} taskData.title - Task title (required)
+     * @param {string} [taskData.description] - Task description
+     * @param {Date|string|null} [taskData.dueDate] - Due date
+     * @param {string|null} [taskData.priority] - Priority level
+     * @returns {Task} The created task
+     * @throws {Error} If no current project or invalid data
+     */
+    createTask(taskData) {
+        if (!this.#currentProject) {
+            throw new Error('AppController.createTask: no current project selected');
+        }
+
+        if (!taskData || typeof taskData !== 'object') {
+            throw new Error('AppController.createTask: taskData must be an object');
+        }
+
+        if (!taskData.title || taskData.title.trim() === '') {
+            throw new Error('AppController.createTask: title is required and cannot be empty');
+        }
+
+        const task = new Task(
+            taskData.title,
+            taskData.description || '',
+            taskData.dueDate || null,
+            taskData.priority || null
+        );
+
+        this.#currentProject.addTask(task);
+        return task;
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
