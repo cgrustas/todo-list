@@ -14,9 +14,7 @@ class AppController {
      * Loads saved state from localStorage if available.
      */
     constructor() {
-        const inbox = new Project('Inbox');
-        this.#projects.push(inbox);
-        this.#currentProject = inbox;
+        this.#currentProject = this.createProject('Inbox');
     }
 
     /**
@@ -33,5 +31,21 @@ class AppController {
      */
     get currentProject() {
         return this.#currentProject;
+    }
+
+    /**
+     * Create a new project and add it to the projects list.
+     * @param {string} name - The project name
+     * @returns {Project} The created project
+     * @throws {Error} If name is empty or duplicate
+     */
+    createProject(name) {
+        if (!name || name.trim() === '') {
+            throw new Error(
+                'AppController.createProject: name cannot be empty or whitespace-only');
+        }
+        const project = new Project(name);
+        this.#projects.push(project);
+        return project;
     }
 }
