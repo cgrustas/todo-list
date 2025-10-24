@@ -48,4 +48,18 @@ class AppController {
         this.#projects.push(project);
         return project;
     }
+
+    /**
+     * Switch to a different project.
+     * @param {string} projectId - The ID of the project to switch to
+     * @returns {boolean} True if switch successful, false if project not found
+     */
+    switchProject(projectId) {
+        const project = this.#projects.find(p => p.id === projectId);
+        if (project) {
+            this.#currentProject = project;
+            return true;
+        }
+        return false;
+    }
 }
