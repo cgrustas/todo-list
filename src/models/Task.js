@@ -17,20 +17,20 @@ class Task {
 
     /**
      * Create a new Task
-     * @param {string} id - Task ID (auto-generated if not provided)
      * @param {string} title - The Task title (required)
      * @param {string} description - The Task description
      * @param {Date|null} dueDate - When the Task is due
      * @param {string|null} priority - Priority level from Eisenhower Matrix:
      *   'urgent-important', 'not-urgent-important', 
      *   'urgent-not-important', 'not-urgent-not-important', or null
+     * @param {string} id - Task ID (auto-generated if not provided)
      */
-    constructor(id = crypto.randomUUID(), title, description = '', dueDate = null, priority = null) {
-        this.#id = id;
+    constructor(title, description = '', dueDate = null, priority = null, id = crypto.randomUUID()) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
+        this.#id = id;
     }
 
     /** @returns {string} */
@@ -226,11 +226,11 @@ class Task {
         if (!json) return null;
 
         const task = new Task(
-            json.id,  // Pass the stored ID first
             json.title,
             json.description,
             json.dueDate ? parseISO(json.dueDate) : null,
-            json.priority
+            json.priority,
+            json.id
         );
 
         // Restore base properties

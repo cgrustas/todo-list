@@ -11,12 +11,12 @@ class Project {
 
     /**
      * Create a new project.
-     * @param {string} id - Project ID (auto-generated if not provided)
      * @param {string} name - The project name (required, cannot be empty)
+     * @param {string} id - Project ID (auto-generated if not provided)
      */
-    constructor(id = crypto.randomUUID(), name) {
-        this.#id = id;
+    constructor(name, id = crypto.randomUUID()) {
         this.name = name;
+        this.#id = id;
     }
 
     /** @returns {string} */
@@ -96,20 +96,20 @@ class Project {
          */
         const findInSubtree = (task) => {
             if (task.id === taskId) return task;
-            
+
             for (const subtask of task.getSubtasks()) {
                 const result = findInSubtree(subtask);
                 if (result) return result;
             }
             return null;
         };
-        
+
         // Search all top-level tasks and their subtrees
         for (const task of this.#tasks) {
             const result = findInSubtree(task);
             if (result) return result;
         }
-        
+
         return null;
     }
 
@@ -133,7 +133,7 @@ class Project {
     static fromJSON(json) {
         if (!json) return null;
 
-        const project = new Project(json.id, json.name);
+        const project = new Project(json.name, json.id);
 
         if (json.tasks) {
             json.tasks.forEach(taskData => {
