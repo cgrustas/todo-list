@@ -137,21 +137,6 @@ class Task {
     }
 
     /**
-     * Remove a specific subtask from this task.
-     * @private
-     * @param {Task} subtask - The subtask to remove
-     * @returns {Task|null} The removed subtask, or null if not found
-     */
-    removeSubtask(subtask) {
-        const index = this.#subtasks.indexOf(subtask);
-        if (index !== -1) {
-            const [removedTask] = this.#subtasks.splice(index, 1);
-            return removedTask;
-        }
-        return null;
-    }
-
-    /**
      * Remove a direct subtask by its ID.
      * @param {string} subtaskId - The ID of the subtask to remove
      * @returns {Task|null} The removed subtask, or null if not found
@@ -163,39 +148,6 @@ class Task {
             return removedTask;
         }
         return null;
-    }
-
-    /**
-     * Remove all subtasks recursively.
-     * @private
-     * @returns {void}
-     */
-    #removeSubtasks() {
-        for (const subtask of this.#subtasks) {
-            subtask.remove();
-        }
-        this.#subtasks = [];
-    }
-
-    /**
-     * Remove this task from its parent.
-     * @private
-     * @returns {boolean} True if removed from parent, false if no parent exists
-     */
-    #removeFromParent() {
-        if (!this.#parent) return false;
-        const success = this.#parent.removeSubtask(this) !== null;
-        if (success) this.#parent = null;
-        return success;
-    }
-
-    /**
-     * Remove this task completely from its parent and remove all its subtasks.
-     * @returns {void}
-     */
-    remove() {
-        this.#removeSubtasks();
-        this.#removeFromParent();
     }
 
     /**
