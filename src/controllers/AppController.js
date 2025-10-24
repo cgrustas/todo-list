@@ -55,11 +55,21 @@ class AppController {
      * @returns {boolean} True if switch successful, false if project not found
      */
     switchProject(projectId) {
-        const project = this.#projects.find(p => p.id === projectId);
+        const project = this.#findProjectById(projectId);
         if (project) {
             this.#currentProject = project;
             return true;
         }
         return false;
+    }
+
+    /**
+     * Find a project by its ID.
+     * @private
+     * @param {string} projectId - The project ID to find
+     * @returns {Project|undefined} The found project or undefined
+     */
+    #findProjectById(projectId) {
+        return this.#projects.find(p => p.id === projectId);
     }
 }
