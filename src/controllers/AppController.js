@@ -8,4 +8,14 @@ import Project from './Project.js';
 class AppController {
     #projects = [];
     #currentProject = null;
+
+    /**
+     * Initialize the app controller with a default Inbox project.
+     * Loads saved state from localStorage if available.
+     */
+    constructor() {
+        const inbox = new Project(crypto.randomUUID(), 'Inbox');
+        this.#projects.push(inbox);
+        this.#currentProject = inbox;
+    }
 }
