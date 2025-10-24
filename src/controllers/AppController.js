@@ -1,5 +1,5 @@
-import Task from './Task.js';
-import Project from './Project.js';
+import Task from '../models/Task.js';
+import Project from '../models/Project.js';
 
 /**
  * Central controller for the todo list that manages all application logic.
@@ -124,3 +124,5 @@ class AppController {
         return this.#projects.find(p => p.id === projectId);
     }
 }
+
+export default AppController;
