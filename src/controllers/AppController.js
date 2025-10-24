@@ -147,6 +147,20 @@ class AppController {
     }
 
     /**
+     * Delete a task from the current project (including nested subtasks).
+     * @param {string} taskId - The ID of the task to delete
+     * @returns {Task|null} The removed task, or null if not found
+     * @throws {Error} If taskId is missing
+     */
+    deleteTask(taskId) {
+        if (!taskId) {
+            throw new Error('AppController.deleteTask: taskId is required');
+        }
+
+        return this.#currentProject.removeTask(taskId);
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
