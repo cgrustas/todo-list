@@ -18,4 +18,12 @@ class AppController {
         this.#projects.push(inbox);
         this.#currentProject = inbox;
     }
+
+    /**
+     * Get all projects.
+     * @returns {Project[]} Shallow copy of all projects
+     */
+    getProjects() {
+        return [...this.#projects];
+    }
 }
