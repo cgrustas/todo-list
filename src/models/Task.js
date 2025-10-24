@@ -35,7 +35,9 @@ class Task {
      * @param {string} title - The Task title (required)
      * @param {string} description - The Task description
      * @param {Date|null} dueDate - When the Task is due
-     * @param {string|null} priority - Priority level (any string or null)
+     * @param {string|null} priority - Priority level from Eisenhower Matrix:
+     *   'urgent-important', 'not-urgent-important', 
+     *   'urgent-not-important', 'not-urgent-not-important', or null
      */
     constructor(id = crypto.randomUUID(), title, description = '', dueDate = null, priority = null) {
         this.#id = id;
@@ -50,7 +52,11 @@ class Task {
         return this.#id;
     }
 
-    /** @param {string} newTitle */
+    /**
+     * Set task title. Title is trimmed of whitespace.
+     * @param {string} newTitle - The new title (cannot be empty or whitespace-only)
+     * @throws {Error} If title is empty or only contains whitespace
+     */
     set title(newTitle) {
         if (!newTitle || newTitle.trim() === '') {
             throw new Error('Task.title setter: title cannot be empty or whitespace-only');
@@ -63,7 +69,10 @@ class Task {
         return this.#title;
     }
 
-    /** @param {string} newDescription */
+    /**
+     * Set task description.
+     * @param {string} newDescription - The new description (defaults to empty string if falsy)
+     */
     set description(newDescription) {
         this.#description = newDescription || '';
     }
@@ -73,7 +82,10 @@ class Task {
         return this.#description;
     }
 
-    /** @param {Date|string|number|null} newDueDate */
+    /**
+     * Set task due date. Invalid dates become null.
+     * @param {Date|string|number|null} newDueDate - Date object, ISO string, timestamp, or null
+     */
     set dueDate(newDueDate) {
         const date = toDate(newDueDate);
         this.#dueDate = isValid(date) ? date : null;
@@ -84,7 +96,12 @@ class Task {
         return this.#dueDate;
     }
 
-    /** @param {string|null} newPriority */
+    /**
+     * Set task priority level from Eisenhower Matrix.
+     * @param {string|null} newPriority - 'urgent-important', 'not-urgent-important', 
+     *   'urgent-not-important', 'not-urgent-not-important', or null
+     * @throws {Error} If priority is not one of the valid values
+     */
     set priority(newPriority) {
         if (newPriority === null) {
             this.#priority = null;
@@ -101,7 +118,10 @@ class Task {
         return this.#priority;
     }
 
-    /** @param {boolean} status */
+    /**
+     * Set task completion status.
+     * @param {boolean} status - Whether the task is complete (coerced to boolean)
+     */
     set isComplete(status) {
         this.#isComplete = Boolean(status);
     }
@@ -121,8 +141,9 @@ class Task {
     }
 
     /**
-     * Add a subtask to this Task and set this Task as its parent.
-     * @param {Task} subtask - The subtask to add
+     * Add a subtask to this task.
+     * @param {Task} subtask - The subtask to add (must be a Task instance)
+     * @throws {Error} If subtask is null or undefined
      * @returns {void}
      */
     addSubtask(subtask) {
@@ -134,7 +155,7 @@ class Task {
     }
 
     /**
-     * Remove a specific subtask from this Task.
+     * Remove a specific subtask from this task.
      * @private
      * @param {Task} subtask - The subtask to remove
      * @returns {Task|null} The removed subtask, or null if not found
@@ -161,9 +182,9 @@ class Task {
     }
 
     /**
-     * Remove this task from its parent (if it has one).
+     * Remove this task from its parent.
      * @private
-     * @returns {boolean} True if removed, false if no parent
+     * @returns {boolean} True if removed from parent, false if no parent exists
      */
     #removeFromParent() {
         if (!this.#parent) return false;
@@ -173,10 +194,7 @@ class Task {
     }
 
     /**
-     * Remove this task completely.
-     * - Recursively removes all subtasks
-     * - Removes this task from its parent (if it has one)
-     * - For top-level tasks, caller (Project) should handle removal
+     * Remove this task completely from its parent and remove all its subtasks.
      * @returns {void}
      */
     remove() {
@@ -185,9 +203,8 @@ class Task {
     }
 
     /**
-     * Get all subtasks.
-     * Returns a copy to prevent external modification.
-     * @returns {Task[]} Array of subtasks
+     * Get all direct subtasks (not recursive).
+     * @returns {Task[]} Shallow copy of subtasks array
      */
     getSubtasks() {
         return [...this.#subtasks];
@@ -195,16 +212,15 @@ class Task {
 
     /**
      * Check if this Task has subtasks.
-     * @returns {boolean} True if has subtasks
+     * @returns {boolean} True if has at least one subtask, false otherwise
      */
     hasSubtasks() {
         return this.#subtasks.length > 0;
     }
 
     /**
-     * Convert Task to JSON for localStorage.
-     * Ordered consistently with constructor parameters.
-     * @returns {Object} JSON representation of the Task
+     * Convert task to JSON-serializable object.
+     * @returns {Object} Object with id, title, description, dueDate, priority, isComplete, subtasks
      */
     toJSON() {
         return {
@@ -219,9 +235,9 @@ class Task {
     }
 
     /**
-     * Create a Task instance from JSON data.
-     * @param {Object} json - The JSON data
-     * @returns {Task|null} The reconstructed Task or null
+     * Create a Task from JSON data.
+     * @param {Object} json - Object with task properties
+     * @returns {Task|null} Reconstructed task with all subtasks, or null if json is falsy
      */
     static fromJSON(json) {
         if (!json) return null;
