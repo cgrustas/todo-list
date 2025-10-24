@@ -216,6 +216,26 @@ class Task {
     }
 
     /**
+     * Find the parent of a task within this task's tree (including this task).
+     * @param {string} taskId - The ID of the task whose parent to find
+     * @returns {Task|null} The parent task, or null if not found in this subtree
+     */
+    findParentOfTask(taskId) {
+        // Check if this task is the direct parent
+        if (this.#subtasks.some(subtask => subtask.id === taskId)) {
+            return this;
+        }
+
+        // Recursively check each subtask
+        for (const subtask of this.#subtasks) {
+            const found = subtask.findParentOfTask(taskId);
+            if (found) return found;
+        }
+
+        return null;
+    }
+
+    /**
      * Update multiple task properties at once.
      * @param {Object} updates - Object containing properties to update
      * @param {string} [updates.title] - New title
