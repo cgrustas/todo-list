@@ -13,7 +13,6 @@ class Task {
     #priority;
     #isComplete = false;
     #subtasks = [];
-    #parent = null;
 
     /**
      * Create a new Task
