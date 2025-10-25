@@ -37,6 +37,14 @@ class ScreenController {
             throw new Error('ScreenController: Could not find .project-header element');
         }
     }
+
+    /**
+     * Update the entire screen to reflect current application state.
+     * This method orchestrates all rendering methods for a complete UI refresh.
+     */
+    updateScreen() {
+        // TODO: Call rendering methods here
+    }
 }
 
 export default ScreenController;
