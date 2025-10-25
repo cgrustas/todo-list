@@ -58,9 +58,9 @@ class AppController {
         const project = this.#findProjectById(projectId);
         if (project) {
             this.#currentProject = project;
-            return true;
+            return project;  // Return the project instead of true
         }
-        return false;
+        return null;  // Return null instead of false
     }
 
     /**
@@ -151,7 +151,7 @@ class AppController {
 
         return this.#currentProject.removeTask(taskId);
     }
-    
+
     /**
      * Toggle the completion status of a task in the current project.
      * @param {string} taskId - The ID of the task to toggle
@@ -209,7 +209,7 @@ class AppController {
 
         // Add subtask to parent
         parentTask.addSubtask(subtask);
-        
+
         return subtask;
     }
 
