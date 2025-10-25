@@ -112,13 +112,9 @@ class AppController {
      * @param {string} taskId - The ID of the task to update
      * @param {Object} updates - Object containing properties to update
      * @returns {Task} The updated task
-     * @throws {Error} If taskId missing, updates invalid, or task not found in current project
+     * @throws {Error} If taskId missing or updates is invalid
      */
     updateTask(taskId, updates) {
-        if (!this.#currentProject) {
-            throw new Error('AppController.updateTask: no current project selected');
-        }
-
         if (!taskId) {
             throw new Error('AppController.updateTask: taskId is required');
         }
