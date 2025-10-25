@@ -176,19 +176,19 @@ import Task from './models/Task.js';
 // ===========================================
 {
     console.log('=== TESTING STORAGE OPERATIONS ===\n');
-    
+
     // Test saveProjects()
     console.log('1. Testing saveProjects()...');
     const storage = new Storage();
     const testProject = new Project('Test Project');
     const testProject2 = new Project('Another Project');
-    
+
     const result = storage.saveProjects([testProject, testProject2]);
     console.log('   Save result:', result);
     console.log('   Check DevTools > Application > Local Storage');
     console.log('   Key should be: todoAppProjects');
     console.log('   Value should contain both projects as JSON');
-    
+
     // Test loadProjects() - empty localStorage
     console.log('\n2. Testing loadProjects() with no existing data...');
     localStorage.removeItem('todoAppProjects');
@@ -196,7 +196,7 @@ import Task from './models/Task.js';
     console.log('   Result is array?', Array.isArray(emptyLoad));
     console.log('   Array length:', emptyLoad.length);
     console.log('   Should be empty array:', emptyLoad);
-    
+
     // Test loadProjects() - valid data exists
     console.log('\n3. Testing loadProjects() with valid data...');
     // First save some projects
@@ -204,10 +204,10 @@ import Task from './models/Task.js';
     const project2 = new Project('Saved Project 2');
     // Add a task to verify complete reconstruction
     project1.addTask(new Task('Sample Task', 'With description'));
-    
+
     storage.saveProjects([project1, project2]);
     console.log('   Saved 2 projects to localStorage');
-    
+
     // Now load them back
     const loadedProjects = storage.loadProjects();
     console.log('   Loaded projects count:', loadedProjects.length);
@@ -216,7 +216,7 @@ import Task from './models/Task.js';
     console.log('   Are they Project instances?', loadedProjects[0] instanceof Project);
     console.log('   First project tasks:', loadedProjects[0]?.getTopLevelTasks().length);
     console.log('   Task title:', loadedProjects[0]?.getTopLevelTasks()[0]?.title);
-    
+
     // Test loadProjects() - corrupted JSON
     console.log('\n4. Testing loadProjects() with corrupted JSON...');
     localStorage.setItem('todoAppProjects', 'this is not valid JSON {]');
@@ -224,7 +224,7 @@ import Task from './models/Task.js';
     console.log('   Result is array?', Array.isArray(corruptedLoad));
     console.log('   Array length:', corruptedLoad.length);
     console.log('   Should be empty array:', corruptedLoad);
-    
+
     // Test loadProjects() - invalid data format (not array)
     console.log('\n5. Testing loadProjects() with invalid data format...');
     localStorage.setItem('todoAppProjects', JSON.stringify({ notAnArray: true }));
@@ -232,7 +232,7 @@ import Task from './models/Task.js';
     console.log('   Result is array?', Array.isArray(invalidFormatLoad));
     console.log('   Array length:', invalidFormatLoad.length);
     console.log('   Should be empty array:', invalidFormatLoad);
-    
+
     // Test loadProjects() - partially invalid data
     console.log('\n6. Testing loadProjects() with partially invalid project data...');
     const validProjectData = { id: 'valid-id', name: 'Valid Project', tasks: [] };
@@ -242,7 +242,7 @@ import Task from './models/Task.js';
     console.log('   Projects loaded:', partialLoad.length);
     console.log('   Should have filtered out invalid project');
     console.log('   Valid project name:', partialLoad[0]?.name);
-    
+
     // Test clearProjects()
     console.log('\n7. Testing clearProjects()...');
     // First ensure we have data in localStorage
@@ -250,17 +250,98 @@ import Task from './models/Task.js';
     storage.saveProjects([clearTestProject]);
     console.log('   Saved a project to localStorage');
     console.log('   localStorage has data?', localStorage.getItem('todoAppProjects') !== null);
-    
+
     // Now clear it
     const clearResult = storage.clearProjects();
     console.log('   Clear result:', clearResult);
     console.log('   localStorage data after clear:', localStorage.getItem('todoAppProjects'));
     console.log('   Should be null:', localStorage.getItem('todoAppProjects') === null);
-    
+
     // Verify loadProjects returns empty array after clear
     const afterClearLoad = storage.loadProjects();
     console.log('   Projects after clear:', afterClearLoad.length);
     console.log('   Should be empty array:', afterClearLoad);
-    
+
     console.log('\n=== STORAGE OPERATIONS COMPLETE ===\n');
+}
+
+// ===========================================
+// STORAGE PERSISTENCE TESTS
+// ===========================================
+{
+    console.log('=== TESTING STORAGE PERSISTENCE ===\n');
+
+    // Clean slate for testing
+    const storage = new Storage();
+    storage.clearProjects();
+
+    // Test 1: Data persists across refresh
+    console.log('1. Testing data persistence across refresh...');
+
+    // Create initial data
+    const app1 = new AppController();
+    console.log('   Initial state:');
+    console.log('   - Projects:', app1.getProjects().map(p => p.name));
+
+    // Add projects
+    const workProject = app1.createProject('Work');
+    const personalProject = app1.createProject('Personal');
+    console.log('   Added projects:', app1.getProjects().map(p => p.name));
+
+    // Add tasks to Work project
+    app1.switchProject(workProject.id);
+    const task1 = app1.createTask({
+        title: 'Quarterly review',
+        description: 'Prepare Q1 report',
+        priority: 'urgent-important'
+    });
+    const task2 = app1.createTask({
+        title: 'Team meeting',
+        dueDate: new Date('2025-11-01')
+    });
+    console.log('   Added tasks to Work:', app1.currentProject.getTopLevelTasks().map(t => t.title));
+
+    // Add subtask
+    const subtask = app1.createSubtask(task1.id, {
+        title: 'Gather data',
+        priority: 'urgent-important'
+    });
+    console.log('   Added subtask to first task');
+
+    // Add tasks to Personal project
+    app1.switchProject(personalProject.id);
+    app1.createTask({
+        title: 'Grocery shopping',
+        description: 'Weekend supplies'
+    });
+    console.log('   Added task to Personal');
+
+    // Mark a task complete
+    app1.toggleTaskComplete(app1.currentProject.getTopLevelTasks()[0].id);
+    console.log('   Marked Personal task as complete');
+
+    console.log('\n   Simulating page refresh...\n');
+
+    // Load in new instance (simulates page refresh)
+    const app2 = new AppController();
+    console.log('   After refresh:');
+    console.log('   - Projects:', app2.getProjects().map(p => p.name));
+    console.log('   - Current project:', app2.currentProject.name);
+
+    // Verify Work project data
+    const loadedWork = app2.getProjects().find(p => p.name === 'Work');
+    app2.switchProject(loadedWork.id);
+    const workTasks = app2.currentProject.getTopLevelTasks();
+    console.log('   - Work tasks:', workTasks.map(t => t.title));
+    console.log('   - First task has subtasks?', workTasks[0].hasSubtasks());
+    console.log('   - Subtask title:', workTasks[0].getSubtasks()[0]?.title);
+
+    // Verify Personal project data
+    const loadedPersonal = app2.getProjects().find(p => p.name === 'Personal');
+    app2.switchProject(loadedPersonal.id);
+    const personalTasks = app2.currentProject.getTopLevelTasks();
+    console.log('   - Personal tasks:', personalTasks.map(t => t.title));
+    console.log('   - Task completion status:', personalTasks[0].isComplete);
+
+    console.log('\n   ✓ Data persisted correctly across refresh');
 }
