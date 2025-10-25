@@ -1,4 +1,6 @@
 import AppController from './controllers/AppController.js';
+import Project from './models/Project.js';
+import Storage from './utils/Storage.js';
 
 // ===========================================
 // PROJECT OPERATIONS TESTS
@@ -166,4 +168,25 @@ import AppController from './controllers/AppController.js';
     app.getProjects().forEach(p => {
         console.log(`   ${p.name}: ${p.getTopLevelTasks().length} tasks`);
     });
+}
+
+// ===========================================
+// STORAGE OPERATIONS TESTS
+// ===========================================
+{
+    console.log('=== TESTING STORAGE OPERATIONS ===\n');
+    
+    // Test saveProjects()
+    console.log('1. Testing saveProjects()...');
+    const storage = new Storage();
+    const testProject = new Project('Test Project');
+    const testProject2 = new Project('Another Project');
+    
+    const result = storage.saveProjects([testProject, testProject2]);
+    console.log('   Save result:', result);
+    console.log('   Check DevTools > Application > Local Storage');
+    console.log('   Key should be: todoAppProjects');
+    console.log('   Value should contain both projects as JSON');
+    
+    console.log('\n=== STORAGE OPERATIONS COMPLETE ===\n');
 }
