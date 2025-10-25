@@ -43,7 +43,7 @@ class ScreenController {
      * This method orchestrates all rendering methods for a complete UI refresh.
      */
     updateScreen() {
-        // TODO: Call rendering methods here
+        this.renderProjects();
     }
 
     /**
