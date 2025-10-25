@@ -5,7 +5,7 @@ import Project from '../models/Project.js';
  * Provides methods to save and load projects with proper error handling.
  */
 class Storage {
-
+    #storageKey = 'todoAppProjects';
 }
 
 export default Storage;
