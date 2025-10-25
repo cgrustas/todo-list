@@ -181,6 +181,67 @@ class AppController {
     }
 
     /**
+     * Toggle the completion status of a task in the current project.
+     * @param {string} taskId - The ID of the task to toggle
+     * @returns {boolean} The new completion status
+     * @throws {Error} If task not found or invalid taskId
+     */
+    toggleTaskComplete(taskId) {
+        if (!taskId) {
+            throw new Error('AppController.toggleTaskComplete: taskId is required');
+        }
+
+        const task = this.#currentProject.findTaskById(taskId);
+        if (!task) {
+            throw new Error(
+                `AppController.toggleTaskComplete: task with id "${taskId}" not found in current project`);
+        }
+
+        return task.toggleComplete();
+    }
+
+    /**
+     * Create a subtask and add it to a parent task in the current project.
+     * @param {string} parentId - The ID of the parent task
+     * @param {Object} taskData - Subtask properties
+     * @param {string} taskData.title - Subtask title (required)
+     * @param {string} [taskData.description] - Subtask description
+     * @param {Date|string|null} [taskData.dueDate] - Due date
+     * @param {string|null} [taskData.priority] - Priority level
+     * @returns {Task} The created subtask
+     * @throws {Error} If parent not found or invalid data
+     */
+    createSubtask(parentId, taskData) {
+        if (!parentId) {
+            throw new Error('AppController.createSubtask: parentId is required');
+        }
+
+        if (!taskData || typeof taskData !== 'object') {
+            throw new Error('AppController.createSubtask: taskData must be an object');
+        }
+
+        if (!taskData.title || taskData.title.trim() === '') {
+            throw new Error('AppController.createSubtask: title is required and cannot be empty');
+        }
+
+        const parentTask = this.#currentProject.findTaskById(parentId);
+        if (!parentTask) {
+            throw new Error(
+                `AppController.createSubtask: parent task with id "${parentId}" not found in current project`);
+        }
+
+        const subtask = new Task(
+            taskData.title,
+            taskData.description || '',
+            taskData.dueDate || null,
+            taskData.priority || null
+        );
+
+        parentTask.addSubtask(subtask);
+        return subtask;
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
