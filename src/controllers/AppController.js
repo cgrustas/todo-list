@@ -58,6 +58,7 @@ class AppController {
         }
         const project = new Project(name);
         this.#projects.push(project);
+        this.#saveToStorage();
         return project;
     }
 
@@ -77,16 +78,24 @@ class AppController {
 
     /**
      * Remove a project from project array (cannot remove Inbox).
+     * If the current project is removed, switches to the first available project.
      * @param {string} projectId - The ID of the project to delete
      * @returns {Project|null} The removed project, or null if not found or if Inbox
      */
     removeProject(projectId) {
         const project = this.#findProjectById(projectId);
-        if (project && project.name === 'Inbox') return null;  // Changed to null
+        if (project && project.name === 'Inbox') return null;
 
         const index = this.#projects.indexOf(project);
         if (index !== -1) {
             const [removedProject] = this.#projects.splice(index, 1);
+            
+            // If we just removed the current project, switch to first available
+            if (this.#currentProject === removedProject) {
+                this.#currentProject = this.#projects[0] || null;
+            }
+            
+            this.#saveToStorage();
             return removedProject;
         }
         return null;
