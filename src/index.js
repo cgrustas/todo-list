@@ -1,4 +1,4 @@
 import './css/reset.css';
 import './css/styles.css';
-import AppController from './controllers/AppController.js';
-import './testConsole.js'; // Temporary
+// import './testAppController.js'; // Commented out when testing screen
+import './testScreenController.js'; // Comment out when testing controller
