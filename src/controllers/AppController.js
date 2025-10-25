@@ -213,6 +213,33 @@ class AppController {
     }
 
     /**
+     * Load projects from localStorage.
+     * @private
+     * @returns {boolean} True if projects were successfully loaded, false otherwise
+     */
+    #loadFromStorage() {
+        try {
+            const loadedProjects = this.#storage.loadProjects();
+            if (Array.isArray(loadedProjects) && loadedProjects.length > 0) {
+                this.#projects = loadedProjects;
+                return true;
+            }
+            return false;
+        } catch (error) {
+            console.error('AppController: Failed to load from storage', error);
+            return false;
+        }
+    }
+
+    /**
+     * Save current projects to localStorage.
+     * @private
+     */
+    #saveToStorage() {
+        this.#storage.saveProjects(this.#projects);
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
