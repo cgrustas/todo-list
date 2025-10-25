@@ -58,20 +58,6 @@ class Project {
         this.#tasks.push(task);
     }
 
-
-    /**
-     * Find the parent task of a given task in the project tree.
-     * @param {string} taskId - The ID of the task whose parent to find
-     * @returns {Task|null} The parent task, or null if task is top-level or not found
-     */
-    findParentTask(taskId) {
-        for (const task of this.#tasks) {
-            const parent = task.findParentOfTask(taskId);
-            if (parent) return parent;
-        }
-        return null;
-    }
-
     /**
      * Remove a task from anywhere in this project's tree.
      * @param {string} taskId - The ID of the task to remove
@@ -89,6 +75,19 @@ class Project {
         const parent = this.findParentTask(taskId);
         if (parent) {
             return parent.removeSubtaskById(taskId);
+        }
+        return null;
+    }
+
+    /**
+     * Find the parent task of a given task in the project tree.
+     * @param {string} taskId - The ID of the task whose parent to find
+     * @returns {Task|null} The parent task, or null if task is top-level or not found
+     */
+    findParentTask(taskId) {
+        for (const task of this.#tasks) {
+            const parent = task.findParentOfTask(taskId);
+            if (parent) return parent;
         }
         return null;
     }
