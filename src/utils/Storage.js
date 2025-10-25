@@ -55,6 +55,20 @@ class Storage {
             return [];
         }
     }
+
+    /**
+     * Clear all projects from localStorage.
+     * @returns {boolean} True if clear successful, false otherwise
+     */
+    clearProjects() {
+        try {
+            localStorage.removeItem(this.#storageKey);
+            return true;
+        } catch (e) {
+            console.error('Storage.clearProjects: Failed to clear projects', e);
+            return false;
+        }
+    }
 }
 
 export default Storage;
