@@ -17,7 +17,16 @@ class AppController {
      */
     constructor() {
         this.#storage = new Storage();
-        this.#currentProject = this.createProject('Inbox');
+        
+        const loadedSuccessfully = this.#loadFromStorage();
+        
+        // If no projects were loaded, create the default Inbox
+        if (!loadedSuccessfully || this.#projects.length === 0) {
+            this.createProject('Inbox');
+        }
+        
+        // Set current project to first project (which will be Inbox if newly created)
+        this.#currentProject = this.#projects[0] || null;
     }
 
     /**
