@@ -31,15 +31,24 @@ class Storage {
         try {
             const rawData = localStorage.getItem(this.#storageKey);
             if (!rawData) return [];
-            
+
             const projectsData = JSON.parse(rawData);
             if (!Array.isArray(projectsData)) {
                 console.error('Storage.loadProjects: Invalid data format in localStorage');
                 return [];
             }
-            
-            const projects = projectsData.map(projectData => Project.fromJSON(projectData));
-            const validProjects = projects.filter(project => project !== null);
+
+            const validProjects = [];
+            for (const projectData of projectsData) {
+                try {
+                    const project = Project.fromJSON(projectData);
+                    if (project !== null) {
+                        validProjects.push(project);
+                    }
+                } catch (projectError) {
+                    console.error('Storage.loadProjects: Skipping invalid project', projectError);
+                }
+            }
             return validProjects;
         } catch (e) {
             console.error('Storage.loadProjects: Failed to load projects', e);
