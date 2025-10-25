@@ -22,6 +22,30 @@ class Storage {
             return false;
         }
     }
+
+    /**
+     * Load projects from localStorage.
+     * @returns {Project[]} Array of Project instances, empty array if none found or error
+     */
+    loadProjects() {
+        try {
+            const rawData = localStorage.getItem(this.#storageKey);
+            if (!rawData) return [];
+            
+            const projectsData = JSON.parse(rawData);
+            if (!Array.isArray(projectsData)) {
+                console.error('Storage.loadProjects: Invalid data format in localStorage');
+                return [];
+            }
+            
+            const projects = projectsData.map(projectData => Project.fromJSON(projectData));
+            const validProjects = projects.filter(project => project !== null);
+            return validProjects;
+        } catch (e) {
+            console.error('Storage.loadProjects: Failed to load projects', e);
+            return [];
+        }
+    }
 }
 
 export default Storage;
