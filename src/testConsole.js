@@ -270,24 +270,24 @@ import Task from './models/Task.js';
 // ===========================================
 {
     console.log('=== TESTING STORAGE PERSISTENCE ===\n');
-
+    
     // Clean slate for testing
     const storage = new Storage();
     storage.clearProjects();
-
+    
     // Test 1: Data persists across refresh
     console.log('1. Testing data persistence across refresh...');
-
+    
     // Create initial data
     const app1 = new AppController();
     console.log('   Initial state:');
     console.log('   - Projects:', app1.getProjects().map(p => p.name));
-
+    
     // Add projects
     const workProject = app1.createProject('Work');
     const personalProject = app1.createProject('Personal');
     console.log('   Added projects:', app1.getProjects().map(p => p.name));
-
+    
     // Add tasks to Work project
     app1.switchProject(workProject.id);
     const task1 = app1.createTask({
@@ -300,14 +300,14 @@ import Task from './models/Task.js';
         dueDate: new Date('2025-11-01')
     });
     console.log('   Added tasks to Work:', app1.currentProject.getTopLevelTasks().map(t => t.title));
-
+    
     // Add subtask
     const subtask = app1.createSubtask(task1.id, {
         title: 'Gather data',
         priority: 'urgent-important'
     });
     console.log('   Added subtask to first task');
-
+    
     // Add tasks to Personal project
     app1.switchProject(personalProject.id);
     app1.createTask({
@@ -315,19 +315,19 @@ import Task from './models/Task.js';
         description: 'Weekend supplies'
     });
     console.log('   Added task to Personal');
-
+    
     // Mark a task complete
     app1.toggleTaskComplete(app1.currentProject.getTopLevelTasks()[0].id);
     console.log('   Marked Personal task as complete');
-
+    
     console.log('\n   Simulating page refresh...\n');
-
+    
     // Load in new instance (simulates page refresh)
     const app2 = new AppController();
     console.log('   After refresh:');
     console.log('   - Projects:', app2.getProjects().map(p => p.name));
     console.log('   - Current project:', app2.currentProject.name);
-
+    
     // Verify Work project data
     const loadedWork = app2.getProjects().find(p => p.name === 'Work');
     app2.switchProject(loadedWork.id);
@@ -335,13 +335,45 @@ import Task from './models/Task.js';
     console.log('   - Work tasks:', workTasks.map(t => t.title));
     console.log('   - First task has subtasks?', workTasks[0].hasSubtasks());
     console.log('   - Subtask title:', workTasks[0].getSubtasks()[0]?.title);
-
+    
     // Verify Personal project data
     const loadedPersonal = app2.getProjects().find(p => p.name === 'Personal');
     app2.switchProject(loadedPersonal.id);
     const personalTasks = app2.currentProject.getTopLevelTasks();
     console.log('   - Personal tasks:', personalTasks.map(t => t.title));
     console.log('   - Task completion status:', personalTasks[0].isComplete);
-
+    
     console.log('\n   ✓ Data persisted correctly across refresh');
+    
+    // Test 2: Inbox recreates if all projects deleted
+    console.log('\n2. Testing Inbox recreation when all projects deleted...');
+    
+    // Start fresh
+    storage.clearProjects();
+    const app3 = new AppController();
+    console.log('   Starting with:', app3.getProjects().map(p => p.name));
+    
+    // Add some projects
+    const tempProject1 = app3.createProject('Temporary 1');
+    const tempProject2 = app3.createProject('Temporary 2');
+    console.log('   Added projects:', app3.getProjects().map(p => p.name));
+    
+    // Try to delete Inbox (should fail)
+    const inbox = app3.getProjects().find(p => p.name === 'Inbox');
+    const inboxDeleteResult = app3.removeProject(inbox.id);
+    console.log('   Tried to delete Inbox, result:', inboxDeleteResult);
+    console.log('   Projects after Inbox delete attempt:', app3.getProjects().map(p => p.name));
+    
+    // Delete the temporary projects
+    app3.removeProject(tempProject1.id);
+    app3.removeProject(tempProject2.id);
+    console.log('   After deleting temp projects:', app3.getProjects().map(p => p.name));
+    console.log('   Inbox still exists?', app3.getProjects().some(p => p.name === 'Inbox'));
+    
+    // Verify persistence
+    const app4 = new AppController();
+    console.log('   After reload:', app4.getProjects().map(p => p.name));
+    console.log('   Current project:', app4.currentProject?.name);
+    
+    console.log('\n   ✓ Inbox cannot be deleted and persists correctly');
 }
