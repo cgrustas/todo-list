@@ -1,5 +1,6 @@
 import Task from '../models/Task.js';
 import Project from '../models/Project.js';
+import Storage from '../utils/Storage.js';
 
 /**
  * Central controller for the todo list that manages all application logic.
@@ -8,12 +9,14 @@ import Project from '../models/Project.js';
 class AppController {
     #projects = [];
     #currentProject = null;
+    #storage;
 
     /**
      * Initialize the app controller with a default Inbox project.
      * Loads saved state from localStorage if available.
      */
     constructor() {
+        this.#storage = new Storage();
         this.#currentProject = this.createProject('Inbox');
     }
 
