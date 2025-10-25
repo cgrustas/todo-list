@@ -18,13 +18,17 @@ class Task {
      * Create a new Task
      * Create a new Task
      * @param {string} title - The Task title (required)
-     * @param {string} [description=''] - The Task description     * @param {Date|null} dueDate - When the Task is due
+     * @param {string} [description=''] - The Task description     
+     * @param {Date|null} dueDate - When the Task is due
      * @param {string|null} priority - Priority level from Eisenhower Matrix:
      *   'urgent-important', 'not-urgent-important', 
      *   'urgent-not-important', 'not-urgent-not-important', or null
      * @param {string} id - Task ID (auto-generated if not provided)
      */
     constructor(title, description = '', dueDate = null, priority = null, id = crypto.randomUUID()) {
+        if (!title || title.trim() === '') {
+            throw new Error('Task constructor: title cannot be empty or whitespace-only');
+        }
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
