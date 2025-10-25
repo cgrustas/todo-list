@@ -88,19 +88,11 @@ class AppController {
      * @param {Date|string|null} [taskData.dueDate] - Due date
      * @param {string|null} [taskData.priority] - Priority level
      * @returns {Task} The created task
-     * @throws {Error} If no current project or invalid data
+     * @throws {Error} If taskData is invalid
      */
     createTask(taskData) {
-        if (!this.#currentProject) {
-            throw new Error('AppController.createTask: no current project selected');
-        }
-
         if (!taskData || typeof taskData !== 'object') {
             throw new Error('AppController.createTask: taskData must be an object');
-        }
-
-        if (!taskData.title || taskData.title.trim() === '') {
-            throw new Error('AppController.createTask: title is required and cannot be empty');
         }
 
         const task = new Task(
@@ -159,27 +151,7 @@ class AppController {
 
         return this.#currentProject.removeTask(taskId);
     }
-
-    /**
-     * Toggle the completion status of a task in the current project.
-     * @param {string} taskId - The ID of the task to toggle
-     * @returns {boolean} The new completion status
-     * @throws {Error} If task not found or invalid taskId
-     */
-    toggleTaskComplete(taskId) {
-        if (!taskId) {
-            throw new Error('AppController.toggleTaskComplete: taskId is required');
-        }
-
-        const task = this.#currentProject.findTaskById(taskId);
-        if (!task) {
-            throw new Error(
-                `AppController.toggleTaskComplete: task with id "${taskId}" not found in current project`);
-        }
-
-        return task.toggleComplete();
-    }
-
+    
     /**
      * Toggle the completion status of a task in the current project.
      * @param {string} taskId - The ID of the task to toggle
@@ -220,16 +192,14 @@ class AppController {
             throw new Error('AppController.createSubtask: taskData must be an object');
         }
 
-        if (!taskData.title || taskData.title.trim() === '') {
-            throw new Error('AppController.createSubtask: title is required and cannot be empty');
-        }
-
+        // Find the parent task in the current project
         const parentTask = this.#currentProject.findTaskById(parentId);
         if (!parentTask) {
             throw new Error(
                 `AppController.createSubtask: parent task with id "${parentId}" not found in current project`);
         }
 
+        // Create the new subtask
         const subtask = new Task(
             taskData.title,
             taskData.description || '',
@@ -237,7 +207,9 @@ class AppController {
             taskData.priority || null
         );
 
+        // Add subtask to parent
         parentTask.addSubtask(subtask);
+        
         return subtask;
     }
 
