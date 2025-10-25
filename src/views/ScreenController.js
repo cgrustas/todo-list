@@ -45,6 +45,43 @@ class ScreenController {
     updateScreen() {
         // TODO: Call rendering methods here
     }
+
+    /**
+     * Render the project list in the sidebar.
+     * Displays all projects with the current project highlighted.
+     */
+    renderProjects() {
+        // Clear the projects container
+        this.#projectsContainer.textContent = '';
+
+        // Get all projects from AppController
+        const projects = this.#appController.getProjects();
+        const currentProject = this.#appController.currentProject;
+
+        // Create the project list container
+        const projectList = document.createElement('ul');
+        projectList.className = 'project-list';
+
+        // Loop through projects and create list items
+        projects.forEach(project => {
+            const listItem = document.createElement('li');
+            listItem.className = 'project-item';
+            listItem.dataset.projectId = project.id;
+            
+            // Add active class if this is the current project
+            if (currentProject && project.id === currentProject.id) {
+                listItem.classList.add('active');
+            }
+
+            // Add project name
+            listItem.textContent = project.name;
+
+            projectList.appendChild(listItem);
+        });
+
+        // Append the list to the container
+        this.#projectsContainer.appendChild(projectList);
+    }
 }
 
 export default ScreenController;
