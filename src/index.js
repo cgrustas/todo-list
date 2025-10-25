@@ -10,3 +10,6 @@ const appController = new AppController();
 
 // Pass it to the view/controller responsible for rendering
 const screenController = new ScreenController(appController);
+
+// Render the initial screen
+screenController.updateScreen();
