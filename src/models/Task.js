@@ -155,7 +155,7 @@ class Task {
 
     /**
      * Get all direct subtasks (not recursive).
-     * @returns {Task[]} Shallow copy of subtasks array
+     * @returns {Task[]} Copy of subtasks array
      */
     getSubtasks() {
         return [...this.#subtasks];

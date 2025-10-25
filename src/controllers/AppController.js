@@ -19,7 +19,7 @@ class AppController {
 
     /**
      * Get all projects.
-     * @returns {Project[]} Shallow copy of all projects
+     * @returns {Project[]} Copy of projects array
      */
     getProjects() {
         return [...this.#projects];

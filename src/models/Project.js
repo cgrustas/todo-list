@@ -95,7 +95,7 @@ class Project {
 
     /**
      * Get all top-level tasks in this project.
-     * @returns {Task[]} Shallow copy of tasks array
+     * @returns {Task[]} Copy of tasks array
      */
     getTopLevelTasks() {
         return [...this.#tasks];
