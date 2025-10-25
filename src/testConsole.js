@@ -1,6 +1,7 @@
 import AppController from './controllers/AppController.js';
 import Project from './models/Project.js';
 import Storage from './utils/Storage.js';
+import Task from './models/Task.js';
 
 // ===========================================
 // PROJECT OPERATIONS TESTS
@@ -187,6 +188,60 @@ import Storage from './utils/Storage.js';
     console.log('   Check DevTools > Application > Local Storage');
     console.log('   Key should be: todoAppProjects');
     console.log('   Value should contain both projects as JSON');
+    
+    // Test loadProjects() - empty localStorage
+    console.log('\n2. Testing loadProjects() with no existing data...');
+    localStorage.removeItem('todoAppProjects');
+    const emptyLoad = storage.loadProjects();
+    console.log('   Result is array?', Array.isArray(emptyLoad));
+    console.log('   Array length:', emptyLoad.length);
+    console.log('   Should be empty array:', emptyLoad);
+    
+    // Test loadProjects() - valid data exists
+    console.log('\n3. Testing loadProjects() with valid data...');
+    // First save some projects
+    const project1 = new Project('Saved Project 1');
+    const project2 = new Project('Saved Project 2');
+    // Add a task to verify complete reconstruction
+    project1.addTask(new Task('Sample Task', 'With description'));
+    
+    storage.saveProjects([project1, project2]);
+    console.log('   Saved 2 projects to localStorage');
+    
+    // Now load them back
+    const loadedProjects = storage.loadProjects();
+    console.log('   Loaded projects count:', loadedProjects.length);
+    console.log('   First project name:', loadedProjects[0]?.name);
+    console.log('   Second project name:', loadedProjects[1]?.name);
+    console.log('   Are they Project instances?', loadedProjects[0] instanceof Project);
+    console.log('   First project tasks:', loadedProjects[0]?.getTopLevelTasks().length);
+    console.log('   Task title:', loadedProjects[0]?.getTopLevelTasks()[0]?.title);
+    
+    // Test loadProjects() - corrupted JSON
+    console.log('\n4. Testing loadProjects() with corrupted JSON...');
+    localStorage.setItem('todoAppProjects', 'this is not valid JSON {]');
+    const corruptedLoad = storage.loadProjects();
+    console.log('   Result is array?', Array.isArray(corruptedLoad));
+    console.log('   Array length:', corruptedLoad.length);
+    console.log('   Should be empty array:', corruptedLoad);
+    
+    // Test loadProjects() - invalid data format (not array)
+    console.log('\n5. Testing loadProjects() with invalid data format...');
+    localStorage.setItem('todoAppProjects', JSON.stringify({ notAnArray: true }));
+    const invalidFormatLoad = storage.loadProjects();
+    console.log('   Result is array?', Array.isArray(invalidFormatLoad));
+    console.log('   Array length:', invalidFormatLoad.length);
+    console.log('   Should be empty array:', invalidFormatLoad);
+    
+    // Test loadProjects() - partially invalid data
+    console.log('\n6. Testing loadProjects() with partially invalid project data...');
+    const validProjectData = { id: 'valid-id', name: 'Valid Project', tasks: [] };
+    const invalidProjectData = { id: 'bad-id' }; // Missing required 'name' property
+    localStorage.setItem('todoAppProjects', JSON.stringify([validProjectData, invalidProjectData]));
+    const partialLoad = storage.loadProjects();
+    console.log('   Projects loaded:', partialLoad.length);
+    console.log('   Should have filtered out invalid project');
+    console.log('   Valid project name:', partialLoad[0]?.name);
     
     console.log('\n=== STORAGE OPERATIONS COMPLETE ===\n');
 }
