@@ -243,5 +243,24 @@ import Task from './models/Task.js';
     console.log('   Should have filtered out invalid project');
     console.log('   Valid project name:', partialLoad[0]?.name);
     
+    // Test clearProjects()
+    console.log('\n7. Testing clearProjects()...');
+    // First ensure we have data in localStorage
+    const clearTestProject = new Project('Project to Clear');
+    storage.saveProjects([clearTestProject]);
+    console.log('   Saved a project to localStorage');
+    console.log('   localStorage has data?', localStorage.getItem('todoAppProjects') !== null);
+    
+    // Now clear it
+    const clearResult = storage.clearProjects();
+    console.log('   Clear result:', clearResult);
+    console.log('   localStorage data after clear:', localStorage.getItem('todoAppProjects'));
+    console.log('   Should be null:', localStorage.getItem('todoAppProjects') === null);
+    
+    // Verify loadProjects returns empty array after clear
+    const afterClearLoad = storage.loadProjects();
+    console.log('   Projects after clear:', afterClearLoad.length);
+    console.log('   Should be empty array:', afterClearLoad);
+    
     console.log('\n=== STORAGE OPERATIONS COMPLETE ===\n');
 }
