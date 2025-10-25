@@ -161,6 +161,26 @@ class AppController {
     }
 
     /**
+     * Toggle the completion status of a task in the current project.
+     * @param {string} taskId - The ID of the task to toggle
+     * @returns {boolean} The new completion status
+     * @throws {Error} If task not found or invalid taskId
+     */
+    toggleTaskComplete(taskId) {
+        if (!taskId) {
+            throw new Error('AppController.toggleTaskComplete: taskId is required');
+        }
+
+        const task = this.#currentProject.findTaskById(taskId);
+        if (!task) {
+            throw new Error(
+                `AppController.toggleTaskComplete: task with id "${taskId}" not found in current project`);
+        }
+
+        return task.toggleComplete();
+    }
+
+    /**
      * Find a project by its ID.
      * @private
      * @param {string} projectId - The project ID to find
