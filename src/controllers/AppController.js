@@ -124,6 +124,7 @@ class AppController {
         );
 
         this.#currentProject.addTask(task);
+        this.#saveToStorage();
         return task;
     }
 
@@ -152,6 +153,7 @@ class AppController {
         }
 
         task.update(updates);
+        this.#saveToStorage();
         return task;
     }
 
@@ -166,7 +168,11 @@ class AppController {
             throw new Error('AppController.deleteTask: taskId is required');
         }
 
-        return this.#currentProject.removeTask(taskId);
+        const removedTask = this.#currentProject.removeTask(taskId);
+        if (removedTask) {
+            this.#saveToStorage();
+        }
+        return removedTask;
     }
 
     /**
@@ -186,7 +192,9 @@ class AppController {
                 `AppController.toggleTaskComplete: task with id "${taskId}" not found in current project`);
         }
 
-        return task.toggleComplete();
+        const newStatus = task.toggleComplete();
+        this.#saveToStorage();
+        return newStatus;
     }
 
     /**
@@ -226,6 +234,7 @@ class AppController {
 
         // Add subtask to parent
         parentTask.addSubtask(subtask);
+        this.#saveToStorage();
 
         return subtask;
     }
