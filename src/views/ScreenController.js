@@ -259,7 +259,7 @@ class ScreenController {
 
     /**
      * Create a subtask count span element for task meta.
-     * @param {Task[]} subtasks - The subtasks array
+     * @param {Task} task - The task whose subtask count to display
      * @returns {HTMLElement} The count span element
      */
     #createSubtaskCountSpan(task) {
