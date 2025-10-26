@@ -162,6 +162,14 @@ class Task {
     }
 
     /**
+     * Get the total count of direct subtasks.
+     * @returns {number} Number of subtasks
+     */
+    getSubtaskCount() {
+        return this.#subtasks.length;
+    }
+
+    /**
      * Get the count of completed direct subtasks.
      * @returns {number} Number of completed subtasks
      */
