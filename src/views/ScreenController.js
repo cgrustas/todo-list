@@ -1,3 +1,6 @@
+import AppController from '../controllers/AppController.js';
+import { format, isToday, isTomorrow, isYesterday, isPast, isThisYear } from 'date-fns';
+
 /**
  * Handles all DOM manipulation and user interface updates for the todo list.
  * Receives state from AppController and translates it to visual representation.
