@@ -256,6 +256,20 @@ class ScreenController {
 
         return dateSpan;
     }
+
+    /**
+     * Create a subtask count span element for task meta.
+     * @param {Task[]} subtasks - The subtasks array
+     * @returns {HTMLElement} The count span element
+     */
+    #createSubtaskCountSpan(task) {
+        const countSpan = document.createElement('span');
+        countSpan.className = 'subtask-count';
+        const completedCount = task.getCompletedSubtaskCount();
+        const totalCount = task.getSubtaskCount();
+        countSpan.textContent = `(${completedCount}/${totalCount})`;
+        return countSpan;
+    }
 }
 
 export default ScreenController;
