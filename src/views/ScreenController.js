@@ -297,7 +297,7 @@ class ScreenController {
 
         return metaDiv;
     }
-    
+
      /**
      * Create the task content container with title and optional meta.
      * @param {Task} task - The task to create content for
@@ -320,6 +320,41 @@ class ScreenController {
         }
 
         return contentDiv;
+    }
+    
+    /**
+     * Create the task actions container with edit and schedule buttons.
+     * @returns {HTMLElement} The task actions div element
+     */
+    #createTaskActions() {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'task-actions';
+
+        // Create edit button
+        const editButton = document.createElement('button');
+        editButton.className = 'edit-task';
+        editButton.setAttribute('aria-label', 'Edit task');
+        
+        const editImg = document.createElement('img');
+        editImg.src = '../images/editTask.svg';
+        editImg.alt = '';
+        editButton.appendChild(editImg);
+
+        // Create schedule button
+        const scheduleButton = document.createElement('button');
+        scheduleButton.className = 'schedule-task';
+        scheduleButton.setAttribute('aria-label', 'Schedule task');
+        
+        const scheduleImg = document.createElement('img');
+        scheduleImg.src = '../images/calendar.svg';
+        scheduleImg.alt = '';
+        scheduleButton.appendChild(scheduleImg);
+
+        // Append both buttons to actions div
+        actionsDiv.appendChild(editButton);
+        actionsDiv.appendChild(scheduleButton);
+
+        return actionsDiv;
     }
 }
 
