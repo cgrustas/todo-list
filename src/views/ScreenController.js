@@ -170,6 +170,26 @@ class ScreenController {
         
         return subtaskList;
     }
+
+    /**
+     * Create the toggle button for expanding/collapsing subtasks.
+     * @param {string} taskId - The ID of the task whose subtasks this controls
+     * @returns {HTMLButtonElement} The toggle button element
+     */
+    #createToggleButton(taskId) {
+        const button = document.createElement('button');
+        button.className = 'toggle-subtasks';
+        button.setAttribute('aria-label', 'Toggle subtasks');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-controls', `subtasks-${taskId}`);
+        
+        const img = document.createElement('img');
+        img.src = '../images/dropdownArrow.svg';
+        img.alt = '';
+        
+        button.appendChild(img);
+        return button;
+    }
 }
 
 export default ScreenController;
