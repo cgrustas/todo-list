@@ -44,6 +44,7 @@ class ScreenController {
      */
     updateScreen() {
         this.renderProjects();
+        this.renderTasks();
     }
 
     /**
@@ -81,6 +82,73 @@ class ScreenController {
 
         // Append the list to the container
         this.#projectsContainer.appendChild(projectList);
+    }
+
+    /**
+     * Render the task list for the current project.
+     * Displays all tasks including nested subtasks in the current project.
+     */
+    renderTasks() {
+        // Clear the tasks container
+        this.#tasksContainer.textContent = '';
+
+        // Get current project from AppController
+        const currentProject = this.#appController.currentProject;
+
+        // Create the task list container element
+        const taskList = document.createElement('ul');
+        taskList.className = 'task-list';
+
+        // Render each top-level task and its subtasks
+        const tasks = currentProject.getTopLevelTasks();
+        tasks.forEach(task => {
+            const taskElement = this.#createTaskElement(task);
+            taskList.appendChild(taskElement);
+        });
+
+        // Append the list to the container
+        this.#tasksContainer.appendChild(taskList);
+    }
+
+    /**
+     * Create a task element with all its subtasks recursively.
+     * @param {Task} task - The task to create an element for
+     * @returns {HTMLElement} The created task list item element
+     */
+    #createTaskElement(task) {
+        // Create the list item for this task
+        const listItem = document.createElement('li');
+        
+        // Create the task content container
+        const taskArticle = document.createElement('article');
+        taskArticle.className = 'task-item';
+        taskArticle.dataset.taskId = task.id;
+        taskArticle.dataset.isComplete = task.isComplete;
+        taskArticle.dataset.hasSubtasks = task.hasSubtasks();
+        
+        // Add priority data attribute if task has a priority
+        if (task.priority) {
+            taskArticle.dataset.priority = task.priority;
+        }
+        
+        taskArticle.textContent = task.title;
+        
+        listItem.appendChild(taskArticle);
+
+        // If task has subtasks, recursively create elements for them
+        if (task.hasSubtasks()) {
+            const subtaskList = document.createElement('ul');
+            subtaskList.className = 'subtask-list';
+            
+            task.getSubtasks().forEach(subtask => {
+                const subtaskElement = this.#createTaskElement(subtask);
+                subtaskList.appendChild(subtaskElement);
+            });
+            
+            listItem.appendChild(subtaskList);
+        }
+
+        return listItem;
     }
 }
 
