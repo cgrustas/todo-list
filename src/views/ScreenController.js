@@ -270,6 +270,33 @@ class ScreenController {
         countSpan.textContent = `(${completedCount}/${totalCount})`;
         return countSpan;
     }
+
+    /**
+     * Create the task meta information element (due date, subtask count).
+     * @param {Task} task - The task to create meta info for
+     * @returns {HTMLElement|null} The meta div element, or null if no meta info
+     */
+    #createTaskMeta(task) {
+        // Return null if no meta info to display
+        if (!task.dueDate && !task.hasSubtasks()) {
+            return null;
+        }
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'task-meta';
+
+        // Add due date if it exists
+        if (task.dueDate) {
+            metaDiv.appendChild(this.#createDateSpan(task.dueDate));
+        }
+
+        // Add subtask count if has subtasks
+        if (task.hasSubtasks()) {
+            metaDiv.appendChild(this.#createSubtaskCountSpan(task));
+        }
+
+        return metaDiv;
+    }
 }
 
 export default ScreenController;
