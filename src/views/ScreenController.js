@@ -128,20 +128,47 @@ class ScreenController {
             listItem.dataset.priority = task.priority;
         }
         
-        // If task has subtasks, recursively create elements for them
+        // Add the task body
+        const taskBody = this.#createTaskBody(task);
+        listItem.appendChild(taskBody);
+
+        // Add subtasks if they exist
         if (task.hasSubtasks()) {
-            const subtaskList = document.createElement('ul');
-            subtaskList.className = 'subtask-list';
-            
-            task.getSubtasks().forEach(subtask => {
-                const subtaskElement = this.#createTaskElement(subtask);
-                subtaskList.appendChild(subtaskElement);
-            });
-            
+            const subtaskList = this.#createSubtaskList(task);
             listItem.appendChild(subtaskList);
         }
 
         return listItem;
+    }
+
+    /**
+     * Create the task body element containing the main task content.
+     * @param {Task} task - The task to create body for
+     * @returns {HTMLElement} The task body div element
+     */
+    #createTaskBody(task) {
+        const taskBody = document.createElement('div');
+        taskBody.className = 'task-body task-layout';
+        taskBody.textContent = task.title;  // Temporary - will be replaced with full structure
+        
+        return taskBody;
+    }
+
+    /**
+     * Create the subtask list element with all nested subtasks.
+     * @param {Task} task - The parent task whose subtasks to render
+     * @returns {HTMLElement} The subtask list ul element
+     */
+    #createSubtaskList(task) {
+        const subtaskList = document.createElement('ul');
+        subtaskList.className = 'subtask-list';
+        
+        task.getSubtasks().forEach(subtask => {
+            const subtaskElement = this.#createTaskElement(subtask);
+            subtaskList.appendChild(subtaskElement);
+        });
+        
+        return subtaskList;
     }
 }
 
