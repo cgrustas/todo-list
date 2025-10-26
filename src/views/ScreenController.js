@@ -239,6 +239,23 @@ class ScreenController {
         }
     }
 
+    /**
+     * Create a date span element for task meta.
+     * @param {Date} date - The due date
+     * @returns {HTMLElement} The date span element
+     */
+    #createDateSpan(date) {
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'task-date';
+        dateSpan.textContent = this.#formatTaskDate(date);
+
+        // Add overdue class if date is in the past (but not today)
+        if (isPast(date) && !isToday(date)) {
+            dateSpan.classList.add('overdue');
+        }
+
+        return dateSpan;
+    }
 }
 
 export default ScreenController;
