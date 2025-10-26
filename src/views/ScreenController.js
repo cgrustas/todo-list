@@ -71,7 +71,7 @@ class ScreenController {
             const listItem = document.createElement('li');
             listItem.className = 'project-item';
             listItem.dataset.projectId = project.id;
-            
+
             // Add active class if this is the current project
             if (currentProject && project.id === currentProject.id) {
                 listItem.classList.add('active');
@@ -125,12 +125,12 @@ class ScreenController {
         listItem.dataset.taskId = task.id;
         listItem.dataset.isComplete = task.isComplete;
         listItem.dataset.hasSubtasks = task.hasSubtasks();
-        
+
         // Add priority data attribute if task has a priority
         if (task.priority) {
             listItem.dataset.priority = task.priority;
         }
-        
+
         // Add the task body
         const taskBody = this.#createTaskBody(task);
         listItem.appendChild(taskBody);
@@ -153,7 +153,7 @@ class ScreenController {
         const taskBody = document.createElement('div');
         taskBody.className = 'task-body task-layout';
         taskBody.textContent = task.title;  // Temporary - will be replaced with full structure
-        
+
         return taskBody;
     }
 
@@ -165,12 +165,12 @@ class ScreenController {
     #createSubtaskList(task) {
         const subtaskList = document.createElement('ul');
         subtaskList.className = 'subtask-list';
-        
+
         task.getSubtasks().forEach(subtask => {
             const subtaskElement = this.#createTaskElement(subtask);
             subtaskList.appendChild(subtaskElement);
         });
-        
+
         return subtaskList;
     }
 
@@ -185,11 +185,11 @@ class ScreenController {
         button.setAttribute('aria-label', 'Toggle subtasks');
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-controls', `subtasks-${taskId}`);
-        
+
         const img = document.createElement('img');
         img.src = '../images/dropdownArrow.svg';
         img.alt = '';
-        
+
         button.appendChild(img);
         return button;
     }
@@ -202,23 +202,43 @@ class ScreenController {
     #createCheckboxButton(isComplete) {
         const button = document.createElement('button');
         button.className = 'task-checkbox';
-        
+
         if (isComplete) {
             button.classList.add('checked');
             button.setAttribute('aria-label', 'Mark task incomplete');
         } else {
             button.setAttribute('aria-label', 'Mark task complete');
         }
-        
+
         const img = document.createElement('img');
-        img.src = isComplete 
-            ? '../images/circleChecked.svg' 
+        img.src = isComplete
+            ? '../images/circleChecked.svg'
             : '../images/circleUnchecked.svg';
         img.alt = '';
-        
+
         button.appendChild(img);
         return button;
     }
+
+    /**
+     * Format a date for display with relative terms when appropriate.
+     * @param {Date} date - The date to format
+     * @returns {string} Formatted date string (e.g., "Today", "Tomorrow", "Dec 25")
+     */
+    #formatTaskDate(date) {
+        if (isToday(date)) {
+            return 'Today';
+        } else if (isTomorrow(date)) {
+            return 'Tomorrow';
+        } else if (isYesterday(date)) {
+            return 'Yesterday';
+        } else if (isThisYear(date)) {
+            return format(date, 'MMM d');  // e.g., "Dec 25"
+        } else {
+            return format(date, 'MMM d, yyyy');  // e.g., "Dec 25, 2024"
+        }
+    }
+
 }
 
 export default ScreenController;
