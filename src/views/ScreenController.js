@@ -190,6 +190,32 @@ class ScreenController {
         button.appendChild(img);
         return button;
     }
+
+    /**
+     * Create the checkbox button for marking tasks complete.
+     * @param {boolean} isComplete - Whether the task is complete
+     * @returns {HTMLButtonElement} The checkbox button element
+     */
+    #createCheckboxButton(isComplete) {
+        const button = document.createElement('button');
+        button.className = 'task-checkbox';
+        
+        if (isComplete) {
+            button.classList.add('checked');
+            button.setAttribute('aria-label', 'Mark task incomplete');
+        } else {
+            button.setAttribute('aria-label', 'Mark task complete');
+        }
+        
+        const img = document.createElement('img');
+        img.src = isComplete 
+            ? '../images/circleChecked.svg' 
+            : '../images/circleUnchecked.svg';
+        img.alt = '';
+        
+        button.appendChild(img);
+        return button;
+    }
 }
 
 export default ScreenController;
