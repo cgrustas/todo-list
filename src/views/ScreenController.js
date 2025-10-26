@@ -171,7 +171,7 @@ class ScreenController {
 
         return taskBody;
     }
-    
+
     /**
      * Create the subtask list element with all nested subtasks.
      * @param {Task} task - The parent task whose subtasks to render
@@ -180,6 +180,8 @@ class ScreenController {
     #createSubtaskList(task) {
         const subtaskList = document.createElement('ul');
         subtaskList.className = 'subtask-list';
+        subtaskList.id = `subtasks-${task.id}`;
+        subtaskList.hidden = true;  // Start collapsed by default
 
         task.getSubtasks().forEach(subtask => {
             const subtaskElement = this.#createTaskElement(subtask);
@@ -336,7 +338,7 @@ class ScreenController {
 
         return contentDiv;
     }
-
+    
     /**
      * Create the task actions container with edit and schedule buttons.
      * @returns {HTMLElement} The task actions div element
@@ -349,7 +351,7 @@ class ScreenController {
         const editButton = document.createElement('button');
         editButton.className = 'edit-task';
         editButton.setAttribute('aria-label', 'Edit task');
-
+        
         const editImg = document.createElement('img');
         editImg.src = '../images/editTask.svg';
         editImg.alt = '';
@@ -359,7 +361,7 @@ class ScreenController {
         const scheduleButton = document.createElement('button');
         scheduleButton.className = 'schedule-task';
         scheduleButton.setAttribute('aria-label', 'Schedule task');
-
+        
         const scheduleImg = document.createElement('img');
         scheduleImg.src = '../images/calendar.svg';
         scheduleImg.alt = '';
