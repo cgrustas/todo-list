@@ -162,6 +162,14 @@ class Task {
     }
 
     /**
+     * Get the count of completed direct subtasks.
+     * @returns {number} Number of completed subtasks
+     */
+    getCompletedSubtaskCount() {
+        return this.#subtasks.filter(subtask => subtask.isComplete).length;
+    }
+
+    /**
      * Check if this Task has subtasks.
      * @returns {boolean} True if has at least one subtask, false otherwise
      */
