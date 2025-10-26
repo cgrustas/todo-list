@@ -297,6 +297,30 @@ class ScreenController {
 
         return metaDiv;
     }
+    
+     /**
+     * Create the task content container with title and optional meta.
+     * @param {Task} task - The task to create content for
+     * @returns {HTMLElement} The task content div element
+     */
+    #createTaskContent(task) {
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'task-content';
+
+        // Add task title
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'task-title';
+        titleDiv.textContent = task.title;
+        contentDiv.appendChild(titleDiv);
+
+        // Add meta information if it exists
+        const metaDiv = this.#createTaskMeta(task);
+        if (metaDiv) {
+            contentDiv.appendChild(metaDiv);
+        }
+
+        return contentDiv;
+    }
 }
 
 export default ScreenController;
