@@ -341,11 +341,11 @@ button.toggle-subtasks.expanded img {
 }
 
 /* Task States */
-.task-item[data-complete="true"] .task-body > * {
+.task-item[data-is-complete="true"] .task-body > * {
     opacity: 0.5;
 }
 
-.task-item[data-complete="true"] .task-title {
+.task-item[data-is-complete="true"] .task-title {
     text-decoration: line-through;
 }
 
