@@ -116,25 +116,18 @@ class ScreenController {
      * @returns {HTMLElement} The created task list item element
      */
     #createTaskElement(task) {
-        // Create the list item for this task
+        // Create the list item that IS the task container
         const listItem = document.createElement('li');
-        
-        // Create the task content container
-        const taskArticle = document.createElement('article');
-        taskArticle.className = 'task-item';
-        taskArticle.dataset.taskId = task.id;
-        taskArticle.dataset.isComplete = task.isComplete;
-        taskArticle.dataset.hasSubtasks = task.hasSubtasks();
+        listItem.className = 'task-item';
+        listItem.dataset.taskId = task.id;
+        listItem.dataset.isComplete = task.isComplete;
+        listItem.dataset.hasSubtasks = task.hasSubtasks();
         
         // Add priority data attribute if task has a priority
         if (task.priority) {
-            taskArticle.dataset.priority = task.priority;
+            listItem.dataset.priority = task.priority;
         }
         
-        taskArticle.textContent = task.title;
-        
-        listItem.appendChild(taskArticle);
-
         // If task has subtasks, recursively create elements for them
         if (task.hasSubtasks()) {
             const subtaskList = document.createElement('ul');
