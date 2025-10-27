@@ -551,6 +551,10 @@ class ScreenController {
         button.appendChild(img);
         button.appendChild(span);
 
+        button.addEventListener('click', () => {
+            this.#addTaskDialog.showModal();
+        });
+
         return button;
     }
 
