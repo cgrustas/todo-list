@@ -63,10 +63,8 @@ class ScreenController {
         const projects = this.#appController.getProjects();
         const currentProject = this.#appController.currentProject;
 
-        // Create the nav element with proper semantics
-        const nav = document.createElement('nav');
-        nav.className = 'projects';
-        nav.setAttribute('aria-label', 'Projects');
+        // Create the nav wrapper
+        const nav = this.#createProjectsNav();
 
         // Create the project list container
         const projectList = document.createElement('ul');
@@ -89,11 +87,22 @@ class ScreenController {
             projectList.appendChild(listItem);
         });
 
-        // Append project list to nav
+        // Append the list to the container
         nav.appendChild(projectList);
 
-        // Append the nav to the container
+        // Append nav to container
         this.#projectsContainer.appendChild(nav);
+    }
+
+    /**
+     * Create the nav wrapper for the projects section.
+     * @returns {HTMLElement} The nav element with aria-label
+     */
+    #createProjectsNav() {
+        const nav = document.createElement('nav');
+        nav.className = 'projects';
+        nav.setAttribute('aria-label', 'Projects');
+        return nav;
     }
 
     /**
