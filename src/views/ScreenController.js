@@ -314,7 +314,7 @@ class ScreenController {
         taskBody.appendChild(toggleButton);
 
         // Add checkbox button
-        const checkboxButton = this.#createCheckboxButton(task.isComplete);
+        const checkboxButton = this.#createCheckboxButton(task.isComplete, task.id);
         taskBody.appendChild(checkboxButton);
 
         // Add task content (title and meta)
@@ -372,7 +372,7 @@ class ScreenController {
      * @param {boolean} isComplete - Whether the task is complete
      * @returns {HTMLButtonElement} The checkbox button element
      */
-    #createCheckboxButton(isComplete) {
+    #createCheckboxButton(isComplete, taskId) {
         const button = document.createElement('button');
         button.className = 'task-checkbox';
 
@@ -382,6 +382,11 @@ class ScreenController {
         } else {
             button.setAttribute('aria-label', 'Mark task complete');
         }
+
+        button.addEventListener('click', () => {
+            this.#appController.toggleTaskComplete(taskId);
+            this.updateScreen();
+        });
 
         const img = document.createElement('img');
         img.src = isComplete
