@@ -1,5 +1,6 @@
 import AppController from '../controllers/AppController.js';
 import { format, isToday, isTomorrow, isYesterday, isPast, isThisYear } from 'date-fns';
+import * as icons from '../images/icons.js';
 
 /**
  * Handles all DOM manipulation and user interface updates for the todo list.
@@ -101,7 +102,7 @@ class ScreenController {
         addButton.setAttribute('aria-label', 'Add new project');
 
         const addImg = document.createElement('img');
-        addImg.src = '../images/addProject.svg';
+        addImg.src = icons.addProject;
         addImg.alt = '';
         addButton.appendChild(addImg);
 
@@ -111,7 +112,7 @@ class ScreenController {
         toggleButton.setAttribute('aria-label', 'Toggle project list');
 
         const toggleImg = document.createElement('img');
-        toggleImg.src = '../images/dropdownArrow.svg';
+        toggleImg.src = icons.dropdownArrow;
         toggleImg.alt = '';
         toggleButton.appendChild(toggleImg);
 
@@ -185,7 +186,7 @@ class ScreenController {
         editButton.setAttribute('aria-label', 'Edit project');
 
         const editImg = document.createElement('img');
-        editImg.src = '../images/edit.svg';
+        editImg.src = icons.edit;
         editImg.alt = '';
         editButton.appendChild(editImg);
 
@@ -337,7 +338,7 @@ class ScreenController {
         button.setAttribute('aria-controls', `subtasks-${taskId}`);
 
         const img = document.createElement('img');
-        img.src = '../images/dropdownArrow.svg';
+        img.src = icons.dropdownArrow;
         img.alt = '';
 
         button.appendChild(img);
@@ -362,8 +363,8 @@ class ScreenController {
 
         const img = document.createElement('img');
         img.src = isComplete
-            ? '../images/circleChecked.svg'
-            : '../images/circleUnchecked.svg';
+            ? icons.circleChecked
+            : icons.circleUnchecked;
         img.alt = '';
 
         button.appendChild(img);
@@ -486,7 +487,7 @@ class ScreenController {
         editButton.setAttribute('aria-label', 'Edit task');
 
         const editImg = document.createElement('img');
-        editImg.src = '../images/edit.svg';
+        editImg.src = icons.edit;
         editImg.alt = '';
         editButton.appendChild(editImg);
 
@@ -496,7 +497,7 @@ class ScreenController {
         scheduleButton.setAttribute('aria-label', 'Schedule task');
 
         const scheduleImg = document.createElement('img');
-        scheduleImg.src = '../images/calendar.svg';
+        scheduleImg.src = icons.calendar;
         scheduleImg.alt = '';
         scheduleButton.appendChild(scheduleImg);
 
@@ -516,7 +517,7 @@ class ScreenController {
         button.className = 'add-task';
 
         const img = document.createElement('img');
-        img.src = '../images/addTask.svg';
+        img.src = icons.addTask;
         img.alt = '';
 
         const span = document.createElement('span');

@@ -2,11 +2,52 @@
    Custom Properties
    =========================== */
 :root {
-    /* Colors */
-    --border-color: lightgrey;
+    /* Colors - Todoist inspired palette */
+    --bg-primary: #ffffff;
+    --sidebar-bg: #f7f7f7;
+    --text-primary: #202020;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --border-color: #dddddd;
+    --hover-bg: #e8e8e8;
+    --hover-bg-dark: #d8d8d8;
+    --accent-color: #db4c3f;
+    --icon-color: #666666;
+    
+    /* Priority colors (Eisenhower Matrix) - SVG filter values */
+    --priority-urgent-important: brightness(0) saturate(100%) invert(31%) sepia(82%) saturate(1144%) hue-rotate(337deg) brightness(93%) contrast(86%);
+    --priority-not-urgent-important: brightness(0) saturate(100%) invert(54%) sepia(98%) saturate(1836%) hue-rotate(8deg) brightness(97%) contrast(94%);
+    --priority-urgent-not-important: brightness(0) saturate(100%) invert(31%) sepia(98%) saturate(2797%) hue-rotate(208deg) brightness(96%) contrast(91%);
+    --priority-not-urgent-not-important: brightness(0) saturate(100%) invert(53%) sepia(0%) saturate(0%) hue-rotate(184deg) brightness(94%) contrast(87%);
+
+    /* Spacing */
+    --spacing-xs: .25rem;
+    --spacing-sm: .5rem;
+    --spacing-md: .75rem;
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+
+    /* Typography */
+    --font-size-sm: .75rem;
+    --font-size-base: .875rem;
 
     /* Layout */
-    --sidebar-width: 18rem;
+    --border-radius: .25rem;
+    --icon-size: 1.25rem;
+    --button-size: 1.75rem;
+    --button-gap: var(--spacing-xs);
+    --button-padding: var(--spacing-xs);
+    --indent-width: calc(var(--button-size) + var(--spacing-md));
+}
+
+/* ===========================
+   Base Styles
+   =========================== */
+body {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    font-size: var(--font-size-base);
 }
 
 /* ===========================
@@ -14,8 +55,30 @@
    =========================== */
 .app-container {
     display: grid;
-    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-columns: 18rem 1fr;
     height: 100vh;
+}
+
+/* ===========================
+   Shared Components
+   =========================== */
+
+/* Button Base Styles */
+button {
+    width: var(--button-size);
+    height: var(--button-size);
+    border-radius: var(--border-radius);
+    padding: var(--button-padding);
+}
+
+button:hover {
+    background-color: var(--hover-bg-dark);
+}
+
+button img {
+    width: 100%;
+    height: 100%;
+    filter: invert(40%);
 }
 
 /* ===========================
@@ -29,6 +92,74 @@
     display: flex;
     flex-direction: column;
 }
+
+/* ===========================
+   Projects Navigation
+   =========================== */
+
+.projects-container header,
+.project-item {
+    display: grid;
+    gap: var(--spacing-sm);
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-radius: var(--border-radius);
+}
+
+.projects-container header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title actions";
+}
+
+.projects-container header h2 {
+    grid-area: title;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+}
+
+.projects-container header .actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* Project Items */
+.project-item {
+    grid-template-columns: var(--icon-size) 1fr auto;
+    grid-template-areas: "icon name edit";
+}
+
+.project-item::before {
+    grid-area: icon;
+    content: '';
+    width: var(--icon-size);
+    height: var(--icon-size);
+    background-size: contain;
+    filter: invert(40%);
+}
+
+.project-list .project-item::before {
+    background-image: url('../images/hash.svg');
+}
+
+.project-item.inbox::before {
+    background-image: url('../images/inbox.svg');
+}
+
+.project-item .project-name {
+    grid-area: name;
+    font-size: var(--font-size-base);
+}
+
+.project-item .edit-project {
+    grid-area: edit;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+}
+
 
 /* ===========================
    Main Content
