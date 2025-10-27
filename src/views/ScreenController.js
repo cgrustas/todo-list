@@ -826,6 +826,44 @@ class ScreenController {
         button.setAttribute('data-action', action);
         return button;
     }
+    
+    /**
+     * Handle Add Task form submission.
+     * @private
+     * @param {Event} event - The submit event
+     */
+    #handleAddTaskSubmit(event) {
+        event.preventDefault();
+
+        // Get form data
+        const form = event.target;
+        const formData = new FormData(form);
+
+        // Extract and prepare task data
+        const taskData = {
+            title: formData.get('title'),
+            description: formData.get('description') || '',
+            dueDate: formData.get('dueDate') || null,
+            priority: formData.get('priority') || null
+        };
+
+        // Create the task through AppController
+        try {
+            this.#appController.createTask(taskData);
+            
+            // Close dialog
+            this.#addTaskDialog.close();
+            
+            // Reset form for next use
+            form.reset();
+            
+            // Update display to show new task
+            this.updateScreen();
+        } catch (error) {
+            console.error('Failed to create task:', error);
+            // In a production app, we'd show user-friendly error message
+        }
+    }
 }
 
 export default ScreenController;
