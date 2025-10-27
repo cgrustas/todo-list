@@ -154,6 +154,7 @@ button img {
 }
 
 .project-item .edit-project {
+    visibility: hidden;
     grid-area: edit;
     font-size: var(--font-size-sm);
     color: var(--text-secondary);
@@ -161,6 +162,9 @@ button img {
     place-items: center;
 }
 
+.project-item:hover .edit-project {
+    visibility: visible;
+}
 
 /* ===========================
    Main Content
