@@ -149,8 +149,8 @@ class ScreenController {
         projectList.className = 'project-list';
 
         projects.forEach(project => {
-            const listItem = this.#createProjectItem(project);
-            projectList.appendChild(listItem);
+            const projectItem = this.#createProjectItem(project);
+            projectList.appendChild(projectItem);
         });
 
         return projectList;
@@ -164,16 +164,23 @@ class ScreenController {
     #createProjectItem(project) {
         const currentProject = this.#appController.currentProject;
 
-        const listItem = document.createElement('li');
-        listItem.className = 'project-item';
-        listItem.dataset.projectId = project.id;
+        const projectItem = document.createElement('li');
+        projectItem.className = 'project-item';
+        projectItem.dataset.projectId = project.id;
 
-        if (project.name === 'Inbox') listItem.classList.add('inbox');
+        if (project.name === 'Inbox') projectItem.classList.add('inbox');
 
         // Add active class if this is the current project
         if (currentProject && project.id === currentProject.id) {
-            listItem.classList.add('active');
+            projectItem.classList.add('active');
         }
+
+        projectItem.addEventListener('click', () => {
+            const switched = this.#appController.switchProject(project.id);
+            if (switched) {
+                this.updateScreen();
+            }
+        });
 
         // Create project name span
         const projectName = document.createElement('span');
@@ -191,10 +198,10 @@ class ScreenController {
         editButton.appendChild(editImg);
 
         // Append elements
-        listItem.appendChild(projectName);
-        listItem.appendChild(editButton);
+        projectItem.appendChild(projectName);
+        projectItem.appendChild(editButton);
 
-        return listItem;
+        return projectItem;
     }
 
     /**
@@ -254,28 +261,28 @@ class ScreenController {
      */
     #createTaskElement(task) {
         // Create the list item that IS the task container
-        const listItem = document.createElement('li');
-        listItem.className = 'task-item';
-        listItem.dataset.taskId = task.id;
-        listItem.dataset.isComplete = task.isComplete;
-        listItem.dataset.hasSubtasks = task.hasSubtasks();
+        const taskItem = document.createElement('li');
+        taskItem.className = 'task-item';
+        taskItem.dataset.taskId = task.id;
+        taskItem.dataset.isComplete = task.isComplete;
+        taskItem.dataset.hasSubtasks = task.hasSubtasks();
 
         // Add priority data attribute if task has a priority
         if (task.priority) {
-            listItem.dataset.priority = task.priority;
+            taskItem.dataset.priority = task.priority;
         }
 
         // Add the task body
         const taskBody = this.#createTaskBody(task);
-        listItem.appendChild(taskBody);
+        taskItem.appendChild(taskBody);
 
         // Add subtasks if they exist
         if (task.hasSubtasks()) {
             const subtaskList = this.#createSubtaskList(task);
-            listItem.appendChild(subtaskList);
+            taskItem.appendChild(subtaskList);
         }
 
-        return listItem;
+        return taskItem;
     }
 
     /**
