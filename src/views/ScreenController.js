@@ -116,6 +116,21 @@ class ScreenController {
         toggleImg.alt = '';
         toggleButton.appendChild(toggleImg);
 
+        toggleButton.addEventListener('click', () => {
+            const projectList = this.#projectsContainer.querySelector('.project-list');
+            if (projectList) {
+                const isHidden = projectList.hidden;
+                projectList.hidden = !isHidden;
+                toggleButton.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+                // Rotate arrow icon
+                if (isHidden) {
+                    toggleButton.classList.remove('collapsed');
+                } else {
+                    toggleButton.classList.add('collapsed');
+                }
+            }
+        });
+
         actions.appendChild(addButton);
         actions.appendChild(toggleButton);
 
