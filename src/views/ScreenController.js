@@ -59,50 +59,20 @@ class ScreenController {
         // Clear the projects container
         this.#projectsContainer.textContent = '';
 
-        // Get all projects from AppController
-        const projects = this.#appController.getProjects();
-        const currentProject = this.#appController.currentProject;
-
-        // Create and append the header (outside nav)
-        const header = this.#createProjectsHeader();
+        // Create and append the sidebar header
+        const header = this.#createProjectsSidebarHeader();
         this.#projectsContainer.appendChild(header);
 
-        // Create the nav wrapper
+        // Create the nav with project list
         const nav = this.#createProjectsNav();
-
-        // Create the project list container
-        const projectList = document.createElement('ul');
-        projectList.className = 'project-list';
-
-        // Loop through projects and create list items
-        projects.forEach(project => {
-            const listItem = document.createElement('li');
-            listItem.className = 'project-item';
-            listItem.dataset.projectId = project.id;
-
-            // Add active class if this is the current project
-            if (currentProject && project.id === currentProject.id) {
-                listItem.classList.add('active');
-            }
-
-            // Add project name
-            listItem.textContent = project.name;
-
-            projectList.appendChild(listItem);
-        });
-
-        // Append the list to the container
-        nav.appendChild(projectList);
-
-        // Append nav to container
         this.#projectsContainer.appendChild(nav);
     }
 
     /**
-     * Create the projects header with title and action buttons.
+     * Create the projects sidebar header with title and action buttons.
      * @returns {HTMLElement} The header element
      */
-    #createProjectsHeader() {
+    #createProjectsSidebarHeader() {
         const header = document.createElement('header');
 
         // Add title
@@ -153,13 +123,75 @@ class ScreenController {
 
     /**
      * Create the nav wrapper for the projects section.
-     * @returns {HTMLElement} The nav element with aria-label
+     * @returns {HTMLElement} The nav element containing the project list
      */
     #createProjectsNav() {
         const nav = document.createElement('nav');
         nav.className = 'projects';
         nav.setAttribute('aria-label', 'Projects');
+
+        // Create and append the project list
+        const projectList = this.#createProjectList();
+        nav.appendChild(projectList);
+
         return nav;
+    }
+
+    /**
+     * Create the project list element with all projects.
+     * @returns {HTMLElement} The ul element containing project items
+     */
+    #createProjectList() {
+        const projects = this.#appController.getProjects();
+
+        const projectList = document.createElement('ul');
+        projectList.className = 'project-list';
+
+        projects.forEach(project => {
+            const listItem = this.#createProjectItem(project);
+            projectList.appendChild(listItem);
+        });
+
+        return projectList;
+    }
+
+    /**
+     * Create a single project list item.
+     * @param {Project} project - The project to create an item for
+     * @returns {HTMLElement} The li element for the project
+     */
+    #createProjectItem(project) {
+        const currentProject = this.#appController.currentProject;
+
+        const listItem = document.createElement('li');
+        listItem.className = 'project-item';
+        listItem.dataset.projectId = project.id;
+
+        // Add active class if this is the current project
+        if (currentProject && project.id === currentProject.id) {
+            listItem.classList.add('active');
+        }
+
+        // Create project name span
+        const projectName = document.createElement('span');
+        projectName.className = 'project-name';
+        projectName.textContent = project.name;
+
+        // Create edit button
+        const editButton = document.createElement('button');
+        editButton.className = 'edit-project';
+        editButton.setAttribute('aria-label', 'Edit project');
+
+        const editImg = document.createElement('img');
+        editImg.src = '../images/edit.svg';
+        editImg.alt = '';
+        editButton.appendChild(editImg);
+
+        // Append elements
+        listItem.appendChild(projectName);
+        listItem.appendChild(editButton);
+
+        return listItem;
     }
 
     /**
