@@ -11,6 +11,7 @@ class ScreenController {
     #projectsContainer;
     #tasksContainer;
     #projectHeader;
+    #addTaskDialog;
 
     /**
      * Create a new ScreenController.
@@ -40,6 +41,9 @@ class ScreenController {
         if (!this.#projectHeader) {
             throw new Error('ScreenController: Could not find .project-header element');
         }
+
+        this.#addTaskDialog = this.#createAddTaskDialog();
+        document.body.appendChild(this.#addTaskDialog);
     }
 
     /**
@@ -568,6 +572,255 @@ class ScreenController {
         } else {
             button.classList.remove('collapsed');
         }
+    }
+
+    /**
+     * Create the Add Task dialog element with form fields.
+     * @private
+     * @returns {HTMLDialogElement} The configured dialog element
+     */
+    #createAddTaskDialog() {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'add-task-dialog';
+        dialog.setAttribute('aria-labelledby', 'add-task-title');
+
+        const form = this.#createDialogForm();
+
+        const header = this.#createDialogHeader('Add Task', 'add-task-title');
+        const fields = this.#createTaskFormFields();
+        const actions = this.#createDialogActions('Cancel', 'Add Task');
+
+        form.appendChild(header);
+        form.appendChild(fields);
+        form.appendChild(actions);
+
+        dialog.appendChild(form);
+        return dialog;
+    }
+
+    /**
+     * Create a form element configured for dialog use.
+     * @private
+     * @returns {HTMLFormElement} The form element with dialog method
+     */
+    #createDialogForm() {
+        const form = document.createElement('form');
+        form.method = 'dialog';
+        return form;
+    }
+
+    /**
+     * Create a dialog header with title.
+     * @private
+     * @param {string} titleText - The text for the dialog title
+     * @param {string} titleId - The ID for the title element (for aria-labelledby)
+     * @returns {HTMLElement} The header element
+     */
+    #createDialogHeader(titleText, titleId) {
+        const header = document.createElement('header');
+
+        const title = document.createElement('h2');
+        title.id = titleId;
+        title.textContent = titleText;
+
+        header.appendChild(title);
+        return header;
+    }
+
+    /**
+     * Create the task form fields container with all inputs.
+     * @private
+     * @returns {HTMLElement} Container with all task form fields
+     */
+    #createTaskFormFields() {
+        const container = document.createElement('div');
+        container.className = 'dialog-fields';
+
+        const titleField = this.#createTextField('Title', 'task-title-input', 'title', true, 'Task name');
+        const descriptionField = this.#createTextareaField('Description', 'task-description-input', 'description', 'Optional description');
+        const dueDateField = this.#createDateField('Due Date', 'task-duedate-input', 'dueDate');
+        const priorityField = this.#createPriorityField();
+
+        container.appendChild(titleField);
+        container.appendChild(descriptionField);
+        container.appendChild(dueDateField);
+        container.appendChild(priorityField);
+
+        return container;
+    }
+
+    /**
+     * Create a text input field with label.
+     * @private
+     * @param {string} labelText - The label text
+     * @param {string} inputId - The input element ID
+     * @param {string} inputName - The input name attribute
+     * @param {boolean} required - Whether the field is required
+     * @param {string} placeholder - The placeholder text
+     * @returns {HTMLElement} The field container with label and input
+     */
+    #createTextField(labelText, inputId, inputName, required, placeholder) {
+        const field = document.createElement('div');
+        field.className = 'field';
+
+        const label = document.createElement('label');
+        label.htmlFor = inputId;
+        label.textContent = labelText;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = inputId;
+        input.name = inputName;
+        input.required = required;
+        input.placeholder = placeholder;
+
+        field.appendChild(label);
+        field.appendChild(input);
+
+        return field;
+    }
+
+    /**
+     * Create a textarea field with label.
+     * @private
+     * @param {string} labelText - The label text
+     * @param {string} textareaId - The textarea element ID
+     * @param {string} textareaName - The textarea name attribute
+     * @param {string} placeholder - The placeholder text
+     * @returns {HTMLElement} The field container with label and textarea
+     */
+    #createTextareaField(labelText, textareaId, textareaName, placeholder) {
+        const field = document.createElement('div');
+        field.className = 'field';
+
+        const label = document.createElement('label');
+        label.htmlFor = textareaId;
+        label.textContent = labelText;
+
+        const textarea = document.createElement('textarea');
+        textarea.id = textareaId;
+        textarea.name = textareaName;
+        textarea.rows = 3;
+        textarea.placeholder = placeholder;
+
+        field.appendChild(label);
+        field.appendChild(textarea);
+
+        return field;
+    }
+
+    /**
+     * Create a date input field with label.
+     * @private
+     * @param {string} labelText - The label text
+     * @param {string} inputId - The input element ID
+     * @param {string} inputName - The input name attribute
+     * @returns {HTMLElement} The field container with label and date input
+     */
+    #createDateField(labelText, inputId, inputName) {
+        const field = document.createElement('div');
+        field.className = 'field';
+
+        const label = document.createElement('label');
+        label.htmlFor = inputId;
+        label.textContent = labelText;
+
+        const input = document.createElement('input');
+        input.type = 'date';
+        input.id = inputId;
+        input.name = inputName;
+
+        field.appendChild(label);
+        field.appendChild(input);
+
+        return field;
+    }
+
+    /**
+     * Create the priority select field with Eisenhower Matrix options.
+     * @private
+     * @returns {HTMLElement} The field container with label and select
+     */
+    #createPriorityField() {
+        const field = document.createElement('div');
+        field.className = 'field';
+
+        const label = document.createElement('label');
+        label.htmlFor = 'task-priority-select';
+        label.textContent = 'Priority';
+
+        const select = this.#createPrioritySelect();
+
+        field.appendChild(label);
+        field.appendChild(select);
+
+        return field;
+    }
+
+    /**
+     * Create a select element with priority options.
+     * @private
+     * @returns {HTMLSelectElement} The configured select element
+     */
+    #createPrioritySelect() {
+        const select = document.createElement('select');
+        select.id = 'task-priority-select';
+        select.name = 'priority';
+
+        const options = [
+            { value: '', text: 'None' },
+            { value: 'urgent-important', text: 'Urgent & Important' },
+            { value: 'not-urgent-important', text: 'Not Urgent & Important' },
+            { value: 'urgent-not-important', text: 'Urgent & Not Important' },
+            { value: 'not-urgent-not-important', text: 'Not Urgent & Not Important' }
+        ];
+
+        options.forEach(optionData => {
+            const option = document.createElement('option');
+            option.value = optionData.value;
+            option.textContent = optionData.text;
+            select.appendChild(option);
+        });
+
+        return select;
+    }
+
+    /**
+     * Create dialog action buttons container.
+     * @private
+     * @param {string} cancelText - Text for the cancel button
+     * @param {string} submitText - Text for the submit button
+     * @returns {HTMLElement} The footer element with action buttons
+     */
+    #createDialogActions(cancelText, submitText) {
+        const footer = document.createElement('footer');
+        footer.className = 'dialog-actions';
+
+        const cancelButton = this.#createDialogButton('button', 'button-secondary', cancelText, 'cancel');
+        const submitButton = this.#createDialogButton('submit', 'button-primary', submitText, 'submit');
+
+        footer.appendChild(cancelButton);
+        footer.appendChild(submitButton);
+
+        return footer;
+    }
+
+    /**
+     * Create a dialog button element.
+     * @private
+     * @param {string} type - The button type attribute
+     * @param {string} className - The CSS class for the button
+     * @param {string} text - The button text
+     * @param {string} action - The data-action attribute value
+     * @returns {HTMLButtonElement} The configured button element
+     */
+    #createDialogButton(type, className, text, action) {
+        const button = document.createElement('button');
+        button.type = type;
+        button.className = className;
+        button.textContent = text;
+        button.setAttribute('data-action', action);
+        return button;
     }
 }
 
