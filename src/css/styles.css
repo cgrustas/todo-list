@@ -313,6 +313,11 @@ button.toggle-subtasks.collapsed img {
     transform: rotate(-90deg);
 }
 
+button.project-dropdown img,
+button.toggle-subtasks img {
+    transform: rotate(0deg);
+}
+
 .task-item[data-has-subtasks="true"] > .task-body button.toggle-subtasks {
     visibility: visible;
 }

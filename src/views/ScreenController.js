@@ -118,17 +118,7 @@ class ScreenController {
 
         toggleButton.addEventListener('click', () => {
             const projectList = this.#projectsContainer.querySelector('.project-list');
-            if (projectList) {
-                const isHidden = projectList.hidden;
-                projectList.hidden = !isHidden;
-                toggleButton.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-                // Rotate arrow icon
-                if (isHidden) {
-                    toggleButton.classList.remove('collapsed');
-                } else {
-                    toggleButton.classList.add('collapsed');
-                }
-            }
+            this.#handleToggle(toggleButton, projectList);
         });
 
         actions.appendChild(addButton);
@@ -337,7 +327,6 @@ class ScreenController {
         const subtaskList = document.createElement('ul');
         subtaskList.className = 'subtask-list';
         subtaskList.id = `subtasks-${task.id}`;
-        subtaskList.hidden = true;  // Start collapsed by default
 
         task.getSubtasks().forEach(subtask => {
             const subtaskElement = this.#createTaskElement(subtask);
@@ -363,6 +352,11 @@ class ScreenController {
         img.src = icons.dropdownArrow;
         img.alt = '';
 
+        button.addEventListener('click', (e) => {
+            const subtaskList = document.getElementById(`subtasks-${taskId}`);
+            this.#handleToggle(button, subtaskList);
+        });
+
         button.appendChild(img);
         return button;
     }
@@ -383,7 +377,7 @@ class ScreenController {
             button.setAttribute('aria-label', 'Mark task complete');
         }
 
-        button.addEventListener('click', () => {
+        button.addEventListener('click', (e) => {
             this.#appController.toggleTaskComplete(taskId);
             this.updateScreen();
         });
@@ -554,6 +548,26 @@ class ScreenController {
         button.appendChild(span);
 
         return button;
+    }
+
+    /**
+     * Handle toggle functionality for collapsible elements.
+     * @param {HTMLButtonElement} button - The toggle button element
+     * @param {HTMLElement} targetElement - The element to show/hide
+     */
+    #handleToggle(button, targetElement) {
+        if (!targetElement) return;
+
+        const isHidden = targetElement.hidden;
+        targetElement.hidden = !isHidden;
+        button.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+
+        // Update collapsed class for CSS rotation
+        if (isHidden) {
+            button.classList.add('collapsed');
+        } else {
+            button.classList.remove('collapsed');
+        }
     }
 }
 
