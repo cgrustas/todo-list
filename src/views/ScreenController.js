@@ -47,6 +47,7 @@ class ScreenController {
      */
     updateScreen() {
         this.renderProjects();
+        this.renderHeader();
         this.renderTasks();
     }
 
