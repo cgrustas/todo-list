@@ -114,6 +114,26 @@ class ScreenController {
     }
 
     /**
+     * Render the project header with the current project name.
+     * Displays the name of the currently active project at the top of the main content area.
+     */
+    renderHeader() {
+        // Clear the header container
+        this.#projectHeader.textContent = '';
+
+        // Get current project from AppController
+        const currentProject = this.#appController.currentProject;
+
+        // Create h1 element with project name
+        const projectTitle = document.createElement('h1');
+        projectTitle.className = 'project-title';
+        projectTitle.textContent = currentProject.name;
+
+        // Append to header container
+        this.#projectHeader.appendChild(projectTitle);
+    }
+
+    /**
      * Create a task element with all its subtasks recursively.
      * @param {Task} task - The task to create an element for
      * @returns {HTMLElement} The created task list item element
@@ -338,7 +358,7 @@ class ScreenController {
 
         return contentDiv;
     }
-    
+
     /**
      * Create the task actions container with edit and schedule buttons.
      * @returns {HTMLElement} The task actions div element
@@ -351,7 +371,7 @@ class ScreenController {
         const editButton = document.createElement('button');
         editButton.className = 'edit-task';
         editButton.setAttribute('aria-label', 'Edit task');
-        
+
         const editImg = document.createElement('img');
         editImg.src = '../images/editTask.svg';
         editImg.alt = '';
@@ -361,7 +381,7 @@ class ScreenController {
         const scheduleButton = document.createElement('button');
         scheduleButton.className = 'schedule-task';
         scheduleButton.setAttribute('aria-label', 'Schedule task');
-        
+
         const scheduleImg = document.createElement('img');
         scheduleImg.src = '../images/calendar.svg';
         scheduleImg.alt = '';
