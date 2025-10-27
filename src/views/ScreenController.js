@@ -378,7 +378,7 @@ class ScreenController {
         editButton.setAttribute('aria-label', 'Edit task');
 
         const editImg = document.createElement('img');
-        editImg.src = '../images/editTask.svg';
+        editImg.src = '../images/edit.svg';
         editImg.alt = '';
         editButton.appendChild(editImg);
 
