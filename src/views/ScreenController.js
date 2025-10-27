@@ -167,6 +167,8 @@ class ScreenController {
         listItem.className = 'project-item';
         listItem.dataset.projectId = project.id;
 
+        if (project.name === 'Inbox') listItem.classList.add('inbox');
+
         // Add active class if this is the current project
         if (currentProject && project.id === currentProject.id) {
             listItem.classList.add('active');
