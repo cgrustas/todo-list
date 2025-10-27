@@ -6,8 +6,7 @@
     --bg-primary: #ffffff;
     --sidebar-bg: #f7f7f7;
     --text-primary: #202020;
-    --text-secondary: #666666;
-    --text-tertiary: #999999;
+    --text-secondary: #999999;
     --border-color: #dddddd;
     --hover-bg: #e8e8e8;
     --hover-bg-dark: #d8d8d8;
@@ -85,10 +84,12 @@ button img {
    Sidebar
    =========================== */
 .sidebar {
+    background-color: var(--sidebar-bg);
     border-right: 1px solid var(--border-color);
 }
 
 .projects-container {
+    margin-top: var(--spacing-2xl);
     display: flex;
     flex-direction: column;
 }
@@ -102,7 +103,7 @@ button img {
     display: grid;
     gap: var(--spacing-sm);
     align-items: center;
-    padding: var(--spacing-sm) 0;
+    padding: var(--spacing-md);
     border-radius: var(--border-radius);
 }
 
@@ -113,7 +114,7 @@ button img {
 
 .projects-container header h2 {
     grid-area: title;
-    font-size: var(--font-size-base);
+    font-size: 1.25rem;
     font-weight: 600;
 }
 
@@ -176,4 +177,204 @@ main .project-header {
 
 .tasks-container {
     flex: auto;
+}
+
+/* Project States */
+.projects-container header:hover,
+.project-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.project-item.active {
+    background-color: #ffefe5;
+}
+
+/* ===========================
+   Main Content Area
+   =========================== */
+main {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-2xl);
+}
+
+main h1 {
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* ===========================
+   Task Layout
+   =========================== */
+
+.task-layout {
+    display: grid;
+    grid-template-columns: var(--button-size) var(--button-size) 1fr auto;
+    grid-template-areas: "toggle checkbox content actions";
+    gap: var(--spacing-md);
+    align-items: center;
+    padding: var(--spacing-md) 0;
+}
+
+.task-layout button.toggle-subtasks {
+    grid-area: toggle;
+}
+
+.task-layout button.task-checkbox {
+    grid-area: checkbox;
+}
+
+.task-layout .task-content {
+    grid-area: content;
+}
+
+.task-layout .task-actions {
+    grid-area: actions;
+}
+
+/* Shared separator style - starts at checkbox column */
+.task-list > li + li::before, /* Border between sibling tasks */
+.subtask-list > li + li::before, /* Border between sibling subtasks */
+.task-body + .subtask-list::before, /* Border between task and its subtasks */
+.task-list::after /* Border task-list and 'add task' button */
+ {
+    content: '';
+    display: block;
+    height: 1px;
+    background-color: var(--border-color);
+    margin-left: var(--button-size); /* Skip toggle column */
+}
+
+/* ===========================
+   Task List
+   =========================== */
+
+/* Task Body */
+.task-body {
+    /* Inherits grid from .task-layout */
+    align-items: start;  /* Override task-layout's center alignment */
+}
+
+/* Task Content */
+.task-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-title {
+    font-size: var(--font-size-base);
+    line-height: var(--button-size);
+}
+
+.task-meta {
+    display: flex;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.task-date.overdue {
+    color: darkred;
+}
+
+/* Task Checkbox */
+button.task-checkbox:hover {
+    background-color: var(--bg-primary);
+}
+
+button.task-checkbox:not(.checked):hover img {
+    content: url('../images/circleChecked.svg');
+    opacity: 0.5;
+}
+
+/* Priority Colors */
+.task-item[data-priority="urgent-important"] button.task-checkbox img {
+    filter: var(--priority-urgent-important);
+}
+
+.task-item[data-priority="not-urgent-important"] button.task-checkbox img {
+    filter: var(--priority-not-urgent-important);
+}
+
+.task-item[data-priority="urgent-not-important"] button.task-checkbox img {
+    filter: var(--priority-urgent-not-important);
+}
+
+.task-item[data-priority="not-urgent-not-important"] button.task-checkbox img {
+    filter: var(--priority-not-urgent-not-important);
+}
+
+/* Toggle Subtasks Button */
+button.toggle-subtasks {
+    visibility: hidden;
+}
+
+button.toggle-subtasks img {
+    transform: rotate(-90deg);
+}
+
+button.toggle-subtasks.expanded img {
+    transform: rotate(0deg);
+}
+
+.task-item[data-has-subtasks="true"] > .task-body button.toggle-subtasks {
+    visibility: visible;
+}
+
+/* Task Actions */
+.task-actions {
+    display: flex;
+    visibility: hidden;
+    gap: var(--spacing-xs);
+}
+
+.task-body:hover .task-actions {
+    visibility: visible;
+}
+
+/* Task States */
+.task-item[data-is-complete="true"] .task-body > * {
+    opacity: 0.5;
+}
+
+.task-item[data-is-complete="true"] .task-title {
+    text-decoration: line-through;
+}
+
+/* Subtasks */
+.subtask-list {
+    margin-left: var(--indent-width);
+}
+
+/* ===========================
+   Add Task Button
+   =========================== */
+button.add-task {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: var(--button-size) var(--button-size) auto;
+    grid-template-areas: ". icon label .";
+    gap: var(--spacing-md);
+    align-items: center;
+    padding: var(--spacing-md) 0;
+    color: var(--text-secondary);
+}
+
+button.add-task img {
+    grid-area: icon;
+    padding: var(--button-padding);
+}
+
+button.add-task span {
+    grid-area: label;
+    justify-self: start;
+}
+
+button.add-task:hover {
+    background-color: #ffefe5;
+    color: var(--accent-color);
+}
+
+button.add-task:hover img {
+    filter: brightness(0) saturate(100%) invert(39%) sepia(12%) saturate(4812%) hue-rotate(323deg) brightness(97%) contrast(79%);
 }
