@@ -112,6 +112,10 @@ class ScreenController {
 
         // Append the list to the container
         this.#tasksContainer.appendChild(taskList);
+
+        // Create and append Add Task button
+        const addTaskButton = this.#createAddTaskButton();
+        this.#tasksContainer.appendChild(addTaskButton);
     }
 
     /**
@@ -393,6 +397,27 @@ class ScreenController {
         actionsDiv.appendChild(scheduleButton);
 
         return actionsDiv;
+    }
+
+    /**
+     * Create the Add Task button element.
+     * @returns {HTMLButtonElement} The add task button element
+     */
+    #createAddTaskButton() {
+        const button = document.createElement('button');
+        button.className = 'add-task';
+
+        const img = document.createElement('img');
+        img.src = '../images/addTask.svg';
+        img.alt = '';
+
+        const span = document.createElement('span');
+        span.textContent = 'Add task';
+
+        button.appendChild(img);
+        button.appendChild(span);
+
+        return button;
     }
 }
 
