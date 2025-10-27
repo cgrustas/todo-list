@@ -41,9 +41,12 @@ class ScreenController {
         if (!this.#projectHeader) {
             throw new Error('ScreenController: Could not find .project-header element');
         }
+        
 
         this.#addTaskDialog = this.#createAddTaskDialog();
         document.body.appendChild(this.#addTaskDialog);
+        const addTaskForm = this.#addTaskDialog.querySelector('form');
+        addTaskForm.addEventListener('submit', (e) => this.#handleAddTaskSubmit(e));
     }
 
     /**
@@ -826,7 +829,7 @@ class ScreenController {
         button.setAttribute('data-action', action);
         return button;
     }
-    
+
     /**
      * Handle Add Task form submission.
      * @private
