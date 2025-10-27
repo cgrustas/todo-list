@@ -63,6 +63,10 @@ class ScreenController {
         const projects = this.#appController.getProjects();
         const currentProject = this.#appController.currentProject;
 
+        // Create and append the header (outside nav)
+        const header = this.#createProjectsHeader();
+        this.#projectsContainer.appendChild(header);
+
         // Create the nav wrapper
         const nav = this.#createProjectsNav();
 
@@ -92,6 +96,59 @@ class ScreenController {
 
         // Append nav to container
         this.#projectsContainer.appendChild(nav);
+    }
+
+    /**
+     * Create the projects header with title and action buttons.
+     * @returns {HTMLElement} The header element
+     */
+    #createProjectsHeader() {
+        const header = document.createElement('header');
+
+        // Add title
+        const title = document.createElement('h2');
+        title.textContent = 'My Projects';
+        header.appendChild(title);
+
+        // Add actions container
+        const actions = this.#createProjectActions();
+        header.appendChild(actions);
+
+        return header;
+    }
+
+    /**
+     * Create the project actions container with add and toggle buttons.
+     * @returns {HTMLElement} The actions div with buttons
+     */
+    #createProjectActions() {
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+
+        // Add project button
+        const addButton = document.createElement('button');
+        addButton.className = 'add-project';
+        addButton.setAttribute('aria-label', 'Add new project');
+
+        const addImg = document.createElement('img');
+        addImg.src = '../images/addProject.svg';
+        addImg.alt = '';
+        addButton.appendChild(addImg);
+
+        // Toggle dropdown button
+        const toggleButton = document.createElement('button');
+        toggleButton.className = 'project-dropdown';
+        toggleButton.setAttribute('aria-label', 'Toggle project list');
+
+        const toggleImg = document.createElement('img');
+        toggleImg.src = '../images/dropdownArrow.svg';
+        toggleImg.alt = '';
+        toggleButton.appendChild(toggleImg);
+
+        actions.appendChild(addButton);
+        actions.appendChild(toggleButton);
+
+        return actions;
     }
 
     /**
