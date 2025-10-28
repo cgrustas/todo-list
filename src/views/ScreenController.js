@@ -537,6 +537,14 @@ class ScreenController {
         editImg.alt = '';
         editButton.appendChild(editImg);
 
+        // Add click handler to open edit dialog
+        editButton.addEventListener('click', (e) => {
+            e.stopPropagation();  // Prevent event bubbling
+            const taskItem = e.currentTarget.closest('.task-item');
+            const taskId = taskItem.dataset.taskId;
+            this.#openEditTaskDialog(taskId);
+        });
+
         // Create schedule button
         const scheduleButton = document.createElement('button');
         scheduleButton.className = 'schedule-task';
