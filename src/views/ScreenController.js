@@ -247,19 +247,19 @@ class ScreenController {
         projectName.className = 'project-name';
         projectName.textContent = project.name;
 
-        // Create edit button
-        const editButton = document.createElement('button');
-        editButton.className = 'edit-project';
-        editButton.setAttribute('aria-label', 'Edit project');
+        // Create delete button
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'delete-project';
+        deleteButton.setAttribute('aria-label', 'Delete project');
 
-        const editImg = document.createElement('img');
-        editImg.src = icons.edit;
-        editImg.alt = '';
-        editButton.appendChild(editImg);
+        const deleteImg = document.createElement('img');
+        deleteImg.src = icons.deleteIcon;
+        deleteImg.alt = '';
+        deleteButton.appendChild(deleteImg);
 
         // Append elements
         projectItem.appendChild(projectName);
-        projectItem.appendChild(editButton);
+        projectItem.appendChild(deleteButton);
 
         return projectItem;
     }
