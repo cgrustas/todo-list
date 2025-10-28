@@ -71,15 +71,20 @@ class Task {
         return this.#description;
     }
 
-    /**
+/**
      * Set task due date. Invalid dates become null.
      * @param {Date|string|number|null} newDueDate - Date object, ISO string, timestamp, or null
      */
     set dueDate(newDueDate) {
+        // Handle empty string explicitly
+        if (newDueDate === '' || newDueDate === null || newDueDate === undefined) {
+            this.#dueDate = null;
+            return;
+        }
         const date = toDate(newDueDate);
         this.#dueDate = isValid(date) ? date : null;
     }
-
+    
     /** @returns {Date|null} */
     get dueDate() {
         return this.#dueDate;
