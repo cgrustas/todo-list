@@ -558,7 +558,7 @@ class ScreenController {
     }
 
     /**
-     * Create the task actions container with edit and schedule buttons.
+     * Create the task actions container with edit button.
      * @returns {HTMLElement} The task actions div element
      */
     #createTaskActions() {
@@ -583,20 +583,7 @@ class ScreenController {
             this.#openEditTaskDialog(taskId);
         });
 
-        // Create schedule button
-        const scheduleButton = document.createElement('button');
-        scheduleButton.className = 'schedule-task';
-        scheduleButton.setAttribute('aria-label', 'Schedule task');
-
-        const scheduleImg = document.createElement('img');
-        scheduleImg.src = icons.calendar;
-        scheduleImg.alt = '';
-        scheduleButton.appendChild(scheduleImg);
-
-        // Append both buttons to actions div
         actionsDiv.appendChild(editButton);
-        actionsDiv.appendChild(scheduleButton);
-
         return actionsDiv;
     }
 
