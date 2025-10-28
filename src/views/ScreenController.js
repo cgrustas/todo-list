@@ -632,6 +632,42 @@ class ScreenController {
     }
 
     /**
+     * Create the Edit Task dialog element with form fields.
+     * @private
+     * @returns {HTMLDialogElement} The configured dialog element
+     */
+    #createEditTaskDialog() {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'edit-task-dialog';
+        dialog.setAttribute('aria-labelledby', 'edit-task-title');
+
+        const form = this.#createDialogForm();
+
+        const header = this.#createDialogHeader('Edit Task');
+        const fields = this.#createTaskFormFields();
+
+        // Create dialog actions
+        const actions = document.createElement('footer');
+        actions.className = 'dialog-actions';
+
+        // Add delete button in addition to cancel and submit
+        const deleteButton = this.#createDialogButton('button', 'dialog-delete', 'Delete');
+        const cancelButton = this.#createDialogButton('button', 'dialog-cancel', 'Cancel');
+        const submitButton = this.#createDialogButton('submit', 'dialog-submit', 'Save');
+
+        actions.appendChild(deleteButton);
+        actions.appendChild(cancelButton);
+        actions.appendChild(submitButton);
+
+        form.appendChild(header);
+        form.appendChild(fields);
+        form.appendChild(actions);
+
+        dialog.appendChild(form);
+        return dialog;
+    }
+
+    /**
      * Create a form element configured for dialog use.
      * @private
      * @returns {HTMLFormElement} The form element with dialog method
