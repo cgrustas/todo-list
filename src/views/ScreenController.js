@@ -797,6 +797,16 @@ class ScreenController {
         this.#editTaskDialog.dataset.taskId = taskId;
 
         // Show the dialog
+        // Populate any existing subtasks into the subtasks list
+        const formSubtaskList = this.#editTaskDialog.querySelector('.subtasks-list');
+        formSubtaskList.textContent = '';
+        if (task.hasSubtasks) {
+            task.getSubtasks().forEach(sub => {
+                const field = this.#createSubtaskField(sub.id, sub.title);
+                formSubtaskList.appendChild(field);
+            });
+        }
+
         this.#editTaskDialog.showModal();
     }
 
@@ -844,7 +854,11 @@ class ScreenController {
         container.appendChild(titleField);
         container.appendChild(descriptionField);
         container.appendChild(dueDateField);
-        container.appendChild(priorityField);
+    container.appendChild(priorityField);
+
+        // Subtasks area - allows adding/removing subtask inputs
+        const subtasksContainer = this.#createSubtasksContainer();
+        container.appendChild(subtasksContainer);
 
         return container;
     }
@@ -986,6 +1000,70 @@ class ScreenController {
     }
 
     /**
+     * Create the subtasks container for dialogs with an Add Subtask button.
+     * @private
+     * @returns {HTMLElement}
+     */
+    #createSubtasksContainer() {
+        const container = document.createElement('div');
+        container.className = 'subtasks-container';
+
+        const label = document.createElement('label');
+        label.textContent = 'Subtasks';
+        container.appendChild(label);
+
+        const list = document.createElement('div');
+        list.className = 'subtasks-list';
+        container.appendChild(list);
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'add-subtask';
+        addBtn.textContent = 'Add subtask';
+        addBtn.addEventListener('click', (e) => {
+            const field = this.#createSubtaskField();
+            list.appendChild(field);
+        });
+
+        container.appendChild(addBtn);
+        return container;
+    }
+
+    /**
+     * Create a single subtask input row with remove button.
+     * @private
+     * @param {Object} [data] - optional existing subtask data {id, title}
+     * @returns {HTMLElement}
+     */
+    #createSubtaskField(taskId, taskTitle) {
+        const wrap = document.createElement('div');
+        wrap.className = 'subtask-field';
+        wrap.dataset.subtaskId = taskId || '';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.name = 'subtaskTitle';
+        input.className = 'subtask-name';
+        input.placeholder = 'Subtask name';
+        input.value = taskTitle || '';
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'remove-subtask';
+        remove.setAttribute('aria-label', 'Remove subtask');
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', (e) => {
+            if (taskId) this.#appController.deleteTask(taskId);
+            wrap.remove();
+            this.updateScreen();
+        });
+
+        wrap.appendChild(input);
+        wrap.appendChild(remove);
+        return wrap;
+    }
+
+    /**
      * Create a dialog button element.
      * @private
      * @param {string} type - The button type attribute
@@ -1035,7 +1113,17 @@ class ScreenController {
 
         // Create the task through AppController
         try {
-            this.#appController.createTask(taskData);
+            const created = this.#appController.createTask(taskData);
+
+            // Create any subtasks from inputs (only after parent exists)
+            const subtaskInputs = form.querySelectorAll('.subtask-name');
+            subtaskInputs.forEach(si => {
+                const title = (si.value || '').trim();
+                if (title) {
+                    this.#appController.createSubtask(created.id, { title });
+                }
+            });
+
             this.#closeAndResetDialog(this.#addTaskDialog, form);
             this.updateScreen();
         } catch (error) {
@@ -1099,6 +1187,22 @@ class ScreenController {
         // Update the task through AppController
         try {
             this.#appController.updateTask(taskId, updates);
+
+            // Handle subtask fields: update existing or create new
+            const subtaskFields = form.querySelectorAll('.subtask-field');
+            subtaskFields.forEach(field => {
+                const input = field.querySelector('.subtask-name');
+                const title = (input.value || '').trim();
+                const existingId = field.dataset.subtaskId;
+                if (!title) return; // skip empty
+
+                if (existingId) {
+                    this.#appController.updateTask(existingId, { title });
+                } else {
+                    this.#appController.createSubtask(taskId, { title });
+                }
+            });
+
             this.#closeAndResetDialog(this.#editTaskDialog, form);
             this.updateScreen();
         } catch (error) {

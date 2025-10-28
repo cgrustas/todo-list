@@ -385,6 +385,61 @@ button.add-task:hover img {
     filter: brightness(0) saturate(100%) invert(39%) sepia(12%) saturate(4812%) hue-rotate(323deg) brightness(97%) contrast(79%);
 }
 
+/* Subtasks UI inside dialogs */
+.subtasks-container {
+    margin-top: var(--spacing-md);
+}
+
+.subtasks-container > label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.subtasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.subtask-field {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.subtask-field input.subtask-name {
+    flex: 1 1 auto;
+    /* Match other dialog input styles */
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+}
+
+.subtask-field button.remove-subtask {
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.5rem;
+    font-size: var(--font-size-sm);
+}
+
+.add-subtask {
+    margin-top: var(--spacing-sm);
+    background: none;
+    border: 1px dashed var(--border-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--border-radius);
+}
+
+.add-subtask:hover,
+.remove-subtask:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
 /* ===========================
    Dialogs / Modals
    =========================== */
