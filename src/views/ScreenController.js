@@ -44,6 +44,7 @@ class ScreenController {
         }
 
         this.#setupAddTaskDialog();
+        this.#setupEditTaskDialog();
     }
 
     /**
@@ -64,6 +65,35 @@ class ScreenController {
         cancelButton.addEventListener('click', (e) => {
             e.preventDefault();
             this.#closeAndResetDialog(this.#addTaskDialog, form);
+        });
+    }
+
+    /**
+     * Setup the edit task dialog with event listeners.
+     * @private
+     */
+    #setupEditTaskDialog() {
+        this.#editTaskDialog = this.#createEditTaskDialog();
+        document.body.appendChild(this.#editTaskDialog);
+
+        const form = this.#editTaskDialog.querySelector('form');
+
+        // Wire up form submission
+        form.addEventListener('submit', (e) => this.#handleEditTaskSubmit(e));
+
+        // Wire up cancel button
+        const cancelButton = this.#editTaskDialog.querySelector('.dialog-cancel');
+        cancelButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.#closeAndResetDialog(this.#editTaskDialog, form);
+        });
+
+        // Wire up delete button
+        const deleteButton = this.#editTaskDialog.querySelector('.dialog-delete');
+        deleteButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            const taskId = this.#editTaskDialog.dataset.taskId;
+            this.#handleTaskDelete(taskId);
         });
     }
 
