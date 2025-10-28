@@ -695,12 +695,12 @@ class ScreenController {
         // Populate form fields with existing task data
         form.elements.title.value = task.title;
         form.elements.description.value = task.description || '';
-        
+
         // Format date for HTML date input (requires yyyy-MM-dd format)
-        form.elements.dueDate.value = task.dueDate 
-            ? format(task.dueDate, 'yyyy-MM-dd') 
+        form.elements.dueDate.value = task.dueDate
+            ? format(task.dueDate, 'yyyy-MM-dd')
             : '';
-        
+
         form.elements.priority.value = task.priority || '';
 
         // Store taskId on dialog element for handlers
@@ -950,7 +950,73 @@ class ScreenController {
             this.updateScreen();
         } catch (error) {
             console.error('Failed to create task:', error);
-            // In a production app, we'd show user-friendly error message
+        }
+    }
+
+    /**
+     * Handle Edit Task form submission.
+     * @private
+     * @param {Event} event - The submit event
+     */
+    #handleEditTaskSubmit(event) {
+        event.preventDefault();
+
+        // Get taskId from dialog dataset
+        const taskId = this.#editTaskDialog.dataset.taskId;
+        if (!taskId) {
+            console.error('No taskId found on edit dialog');
+            return;
+        }
+
+        // Get form data
+        const form = event.target;
+        const formData = new FormData(form);
+
+        // Create updates object from form values
+        const updates = {
+            title: formData.get('title'),
+            description: formData.get('description') || '',
+            dueDate: formData.get('dueDate') || null,
+            priority: formData.get('priority') || null
+        };
+
+        // Update the task through AppController
+        try {
+            this.#appController.updateTask(taskId, updates);
+            this.#closeAndResetDialog(this.#editTaskDialog, form);
+            this.updateScreen();
+        } catch (error) {
+            console.error('Failed to update task:', error);
+        }
+    }
+
+    /**
+     * Handle task deletion with confirmation.
+     * @private
+     * @param {string} taskId - The ID of the task to delete
+     */
+    #handleTaskDelete(taskId) {
+        if (!taskId) {
+            console.error('No taskId provided for deletion');
+            return;
+        }
+
+        // Get task to show its title in confirmation
+        const task = this.#appController.currentProject.findTaskById(taskId);
+        if (!task) {
+            console.error(`Task with id ${taskId} not found`);
+            return;
+        }
+
+        // Delete the task through AppController
+        try {
+            this.#appController.deleteTask(taskId);
+            // Close the edit dialog and reset form
+            const form = this.#editTaskDialog.querySelector('form');
+            this.#closeAndResetDialog(this.#editTaskDialog, form);
+            this.updateScreen();
+        } catch (error) {
+            console.error('Failed to delete task:', error);
         }
     }
 }
