@@ -610,7 +610,7 @@ class ScreenController {
 
         const form = this.#createDialogForm();
 
-        const header = this.#createDialogHeader('Add Task', 'add-task-title');
+        const header = this.#createDialogHeader('Add Task');
         const fields = this.#createTaskFormFields();
         const actions = this.#createDialogActions('Cancel', 'Add Task');
 
@@ -637,14 +637,12 @@ class ScreenController {
      * Create a dialog header with title.
      * @private
      * @param {string} titleText - The text for the dialog title
-     * @param {string} titleId - The ID for the title element (for aria-labelledby)
      * @returns {HTMLElement} The header element
      */
-    #createDialogHeader(titleText, titleId) {
+    #createDialogHeader(titleText) {
         const header = document.createElement('header');
 
         const title = document.createElement('h2');
-        title.id = titleId;
         title.textContent = titleText;
 
         header.appendChild(title);
