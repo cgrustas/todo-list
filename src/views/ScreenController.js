@@ -246,20 +246,28 @@ class ScreenController {
         const projectName = document.createElement('span');
         projectName.className = 'project-name';
         projectName.textContent = project.name;
-
-        // Create delete button
-        const deleteButton = document.createElement('button');
-        deleteButton.className = 'delete-project';
-        deleteButton.setAttribute('aria-label', 'Delete project');
-
-        const deleteImg = document.createElement('img');
-        deleteImg.src = icons.deleteIcon;
-        deleteImg.alt = '';
-        deleteButton.appendChild(deleteImg);
-
-        // Append elements
         projectItem.appendChild(projectName);
-        projectItem.appendChild(deleteButton);
+
+        // Create delete button (for non-Inbox projects)
+        if (project.name !== 'Inbox') {
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'delete-project';
+            deleteButton.setAttribute('aria-label', 'Delete project');
+
+            const deleteImg = document.createElement('img');
+            deleteImg.src = icons.deleteIcon;
+            deleteImg.alt = '';
+            deleteButton.appendChild(deleteImg);
+
+            // Add click handler with stopPropagation to prevent project switching
+            deleteButton.addEventListener('click', (e) => {
+                e.stopPropagation();  // Prevent the project item click from firing
+                this.#appController.removeProject(project.id);
+                this.updateScreen();
+            });
+
+            projectItem.appendChild(deleteButton);
+        }
 
         return projectItem;
     }
