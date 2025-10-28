@@ -12,6 +12,7 @@ class ScreenController {
     #tasksContainer;
     #projectHeader;
     #addTaskDialog;
+    #editTaskDialog;
 
     /**
      * Create a new ScreenController.
@@ -665,6 +666,40 @@ class ScreenController {
 
         dialog.appendChild(form);
         return dialog;
+    }
+
+    /**
+     * Open the edit task dialog populated with existing task data.
+     * @private
+     * @param {string} taskId - The ID of the task to edit
+     */
+    #openEditTaskDialog(taskId) {
+        // Find task from current project
+        const task = this.#appController.currentProject.findTaskById(taskId);
+        if (!task) {
+            console.error(`Task with id ${taskId} not found`);
+            return;
+        }
+
+        // Get the form from the dialog
+        const form = this.#editTaskDialog.querySelector('form');
+
+        // Populate form fields with existing task data
+        form.elements.title.value = task.title;
+        form.elements.description.value = task.description || '';
+        
+        // Format date for HTML date input (requires yyyy-MM-dd format)
+        form.elements.dueDate.value = task.dueDate 
+            ? format(task.dueDate, 'yyyy-MM-dd') 
+            : '';
+        
+        form.elements.priority.value = task.priority || '';
+
+        // Store taskId on dialog element for handlers
+        this.#editTaskDialog.dataset.taskId = taskId;
+
+        // Show the dialog
+        this.#editTaskDialog.showModal();
     }
 
     /**
