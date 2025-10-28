@@ -384,3 +384,113 @@ button.add-task:hover {
 button.add-task:hover img {
     filter: brightness(0) saturate(100%) invert(39%) sepia(12%) saturate(4812%) hue-rotate(323deg) brightness(97%) contrast(79%);
 }
+
+/* ===========================
+   Dialogs / Modals
+   =========================== */
+
+/* Base dialog box */
+dialog {
+    border: none;
+    border-radius: var(--border-radius);
+    background: var(--bg-primary);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    width: min(560px, 90%);
+    font-size: var(--font-size-base);
+}
+
+/* Semi-opaque backdrop */
+dialog::backdrop {
+    background: rgba(0,0,0,0.35);
+}
+
+/* Form layout inside dialogs */
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-2xl);
+}
+
+/* Center dialogs in the viewport */
+dialog {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-height: 90vh;
+}
+
+/* Override global button square sizing inside dialogs so buttons size to their text */
+dialog button,
+dialog .dialog-actions button {
+    width: auto;           /* let the button size to content */
+    height: auto;
+    padding: 0.45rem 0.8rem;
+}
+
+/* Dialog header */
+dialog header h2 {
+    margin: 0 0 var(--spacing-sm) 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.dialog-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.field label {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.field input[type="text"],
+.field input[type="date"],
+.field textarea,
+.field select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+}
+
+/* Dialog actions (footer) */
+.dialog-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+    padding-top: var(--spacing-sm);
+}
+
+.dialog-actions button {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+}
+
+.dialog-actions .dialog-delete {
+    background-color: #b71c1c; /* danger */
+    color: #fff;
+    border: none;
+}
+
+.dialog-actions .dialog-cancel {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.dialog-actions .dialog-submit {
+    background: var(--accent-color);
+    color: #fff;
+    border: none;
+}
+
+.dialog-delete:hover { filter: brightness(0.90); }
+.dialog-cancel:hover { background-color: var(--hover-bg); }
+.dialog-submit:hover { filter: brightness(0.90); }
