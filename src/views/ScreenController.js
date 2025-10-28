@@ -41,12 +41,29 @@ class ScreenController {
         if (!this.#projectHeader) {
             throw new Error('ScreenController: Could not find .project-header element');
         }
-        
 
+        this.#setupAddTaskDialog();
+    }
+
+    /**
+     * Setup the add task dialog with event listeners.
+     * @private
+     */
+    #setupAddTaskDialog() {
         this.#addTaskDialog = this.#createAddTaskDialog();
         document.body.appendChild(this.#addTaskDialog);
-        const addTaskForm = this.#addTaskDialog.querySelector('form');
-        addTaskForm.addEventListener('submit', (e) => this.#handleAddTaskSubmit(e));
+
+        const form = this.#addTaskDialog.querySelector('form');
+
+        // Wire up form submission
+        form.addEventListener('submit', (e) => this.#handleAddTaskSubmit(e));
+
+        // Wire up cancel button
+        const cancelButton = this.#addTaskDialog.querySelector('button[data-action="cancel"]');
+        cancelButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.#closeAndResetDialog(this.#addTaskDialog, form);
+        });
     }
 
     /**
@@ -831,6 +848,17 @@ class ScreenController {
     }
 
     /**
+     * Close a dialog and reset its form.
+     * @private
+     * @param {HTMLDialogElement} dialog - The dialog to close
+     * @param {HTMLFormElement} form - The form to reset
+     */
+    #closeAndResetDialog(dialog, form) {
+        dialog.close();
+        form.reset();
+    }
+
+    /**
      * Handle Add Task form submission.
      * @private
      * @param {Event} event - The submit event
@@ -853,14 +881,7 @@ class ScreenController {
         // Create the task through AppController
         try {
             this.#appController.createTask(taskData);
-            
-            // Close dialog
-            this.#addTaskDialog.close();
-            
-            // Reset form for next use
-            form.reset();
-            
-            // Update display to show new task
+            this.#closeAndResetDialog(this.#addTaskDialog, form);
             this.updateScreen();
         } catch (error) {
             console.error('Failed to create task:', error);
