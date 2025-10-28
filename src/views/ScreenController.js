@@ -13,6 +13,7 @@ class ScreenController {
     #projectHeader;
     #addTaskDialog;
     #editTaskDialog;
+    #addProjectDialog;
 
     /**
      * Create a new ScreenController.
@@ -45,6 +46,7 @@ class ScreenController {
 
         this.#setupAddTaskDialog();
         this.#setupEditTaskDialog();
+        this.#setupAddProjectDialog();
     }
 
     /**
@@ -65,6 +67,27 @@ class ScreenController {
         cancelButton.addEventListener('click', (e) => {
             e.preventDefault();
             this.#closeAndResetDialog(this.#addTaskDialog, form);
+        });
+    }
+
+    /**
+     * Setup the add project dialog with event listeners.
+     * @private
+     */
+    #setupAddProjectDialog() {
+        this.#addProjectDialog = this.#createAddProjectDialog();
+        document.body.appendChild(this.#addProjectDialog);
+
+        const form = this.#addProjectDialog.querySelector('form');
+
+        // Wire up form submission
+        form.addEventListener('submit', (e) => this.#handleAddProjectSubmit(e));
+
+        // Wire up cancel button
+        const cancelButton = this.#addProjectDialog.querySelector('.dialog-cancel');
+        cancelButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.#closeAndResetDialog(this.#addProjectDialog, form);
         });
     }
 
@@ -160,6 +183,12 @@ class ScreenController {
         addImg.src = icons.addProject;
         addImg.alt = '';
         addButton.appendChild(addImg);
+
+        // Open Add Project dialog when clicked
+        addButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (this.#addProjectDialog) this.#addProjectDialog.showModal();
+        });
 
         // Toggle dropdown button
         const toggleButton = document.createElement('button');
@@ -702,6 +731,42 @@ class ScreenController {
     }
 
     /**
+     * Create the Add Project dialog element with form fields.
+     * @private
+     * @returns {HTMLDialogElement} The configured dialog element
+     */
+    #createAddProjectDialog() {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'add-project-dialog';
+        dialog.setAttribute('aria-labelledby', 'add-project-title');
+
+        const form = this.#createDialogForm();
+
+        const header = this.#createDialogHeader('Add Project');
+
+        // Create fields container with a single required name field
+        const fields = document.createElement('div');
+        fields.className = 'dialog-fields';
+        const nameField = this.#createTextField('Name', 'project-name-input', 'name', true, 'Project name');
+        fields.appendChild(nameField);
+
+        // Actions
+        const actions = document.createElement('footer');
+        actions.className = 'dialog-actions';
+        const cancelButton = this.#createDialogButton('button', 'dialog-cancel', 'Cancel');
+        const submitButton = this.#createDialogButton('submit', 'dialog-submit', 'Add Project');
+        actions.appendChild(cancelButton);
+        actions.appendChild(submitButton);
+
+        form.appendChild(header);
+        form.appendChild(fields);
+        form.appendChild(actions);
+
+        dialog.appendChild(form);
+        return dialog;
+    }
+
+    /**
      * Open the edit task dialog populated with existing task data.
      * @private
      * @param {string} taskId - The ID of the task to edit
@@ -975,6 +1040,32 @@ class ScreenController {
             this.updateScreen();
         } catch (error) {
             console.error('Failed to create task:', error);
+        }
+    }
+
+    /**
+     * Handle Add Project form submission.
+     * @private
+     * @param {Event} event - The submit event
+     */
+    #handleAddProjectSubmit(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const formData = new FormData(form);
+        const name = (formData.get('name') || '').trim();
+
+        if (!name) {
+            console.error('Project name is required');
+            return;
+        }
+
+        try {
+            this.#appController.createProject(name);
+            this.#closeAndResetDialog(this.#addProjectDialog, form);
+            this.updateScreen();
+        } catch (error) {
+            console.error('Failed to create project:', error);
         }
     }
 
