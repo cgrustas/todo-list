@@ -59,7 +59,7 @@ class ScreenController {
         form.addEventListener('submit', (e) => this.#handleAddTaskSubmit(e));
 
         // Wire up cancel button
-        const cancelButton = this.#addTaskDialog.querySelector('button[data-action="cancel"]');
+        const cancelButton = this.#addTaskDialog.querySelector('.dialog-cancel');
         cancelButton.addEventListener('click', (e) => {
             e.preventDefault();
             this.#closeAndResetDialog(this.#addTaskDialog, form);
@@ -612,7 +612,16 @@ class ScreenController {
 
         const header = this.#createDialogHeader('Add Task');
         const fields = this.#createTaskFormFields();
-        const actions = this.#createDialogActions('Cancel', 'Add Task');
+
+        // Create dialog actions
+        const actions = document.createElement('footer');
+        actions.className = 'dialog-actions';
+
+        const cancelButton = this.#createDialogButton('button', 'dialog-cancel', 'Cancel');
+        const submitButton = this.#createDialogButton('submit', 'dialog-submit', 'Add Task');
+
+        actions.appendChild(cancelButton);
+        actions.appendChild(submitButton);
 
         form.appendChild(header);
         form.appendChild(fields);
@@ -808,26 +817,6 @@ class ScreenController {
     }
 
     /**
-     * Create dialog action buttons container.
-     * @private
-     * @param {string} cancelText - Text for the cancel button
-     * @param {string} submitText - Text for the submit button
-     * @returns {HTMLElement} The footer element with action buttons
-     */
-    #createDialogActions(cancelText, submitText) {
-        const footer = document.createElement('footer');
-        footer.className = 'dialog-actions';
-
-        const cancelButton = this.#createDialogButton('button', 'button-secondary', cancelText, 'cancel');
-        const submitButton = this.#createDialogButton('submit', 'button-primary', submitText, 'submit');
-
-        footer.appendChild(cancelButton);
-        footer.appendChild(submitButton);
-
-        return footer;
-    }
-
-    /**
      * Create a dialog button element.
      * @private
      * @param {string} type - The button type attribute
@@ -836,12 +825,11 @@ class ScreenController {
      * @param {string} action - The data-action attribute value
      * @returns {HTMLButtonElement} The configured button element
      */
-    #createDialogButton(type, className, text, action) {
+    #createDialogButton(type, className, text) {
         const button = document.createElement('button');
         button.type = type;
         button.className = className;
         button.textContent = text;
-        button.setAttribute('data-action', action);
         return button;
     }
 
