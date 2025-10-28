@@ -1,0 +1,1 @@
+import"./css/reset.css";import"./css/styles.css";import AppController from"./controllers/AppController.js";import ScreenController from"./views/ScreenController.js";const appController=new AppController,screenController=new ScreenController(appController);screenController.updateScreen();
